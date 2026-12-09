@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>مقررات عمومی سیر و حرکت راه‌آهن ج.ا.ا (۱۴۰۴)</title>
+  <style>
+    :root {
+      --bg: #0b0719;
+      --card: #16102b;
+      --card-alt: #20173d;
+      --primary: #7c3aed;
+      --primary-light: #a78bfa;
+      --accent: #c084fc;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: rgba(139, 92, 246, 0.28);
+      --green: #10b981;
+      --yellow: #f59e0b;
+      --red: #ef4444;
+      --blue: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Tahoma, 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      padding-bottom: 88px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #2e1065 0%, #581c87 55%, #1e1b4b 100%);
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 22px rgba(0, 0, 0, 0.5);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      font-size: 1.02rem;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .header-sub {
+      font-size: 0.72rem;
+      color: #ddd6fe;
+    }
+
+    .badge {
+      background: rgba(167, 139, 250, 0.22);
+      border: 1px solid var(--accent);
+      color: #f3e8ff;
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: rgba(11, 7, 25, 0.85);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 9px 36px 9px 12px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+
+    /* Chapter Navigation */
+    .nav-scroll {
+      display: flex;
+      overflow-x: auto;
+      gap: 7px;
+      padding: 10px 16px;
+      background: #0f0a21;
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+
+    .nav-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.77rem;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: bold;
+      box-shadow: 0 2px 10px rgba(124, 58, 237, 0.45);
+    }
+
+    /* Main Container */
+    .container {
+      padding: 14px 16px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .chapter {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .chapter.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      color: var(--accent);
+      font-size: 0.95rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rule-box {
+      background: var(--card-alt);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      border-right: 3px solid var(--primary);
+      font-size: 0.83rem;
+    }
+
+    .rule-box strong {
+      color: #e9d5ff;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .rule-danger {
+      border-right-color: var(--red);
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    .rule-warn {
+      border-right-color: var(--yellow);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .rule-ok {
+      border-right-color: var(--green);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    /* Interactive Diagram Box */
+    .sim-box {
+      background: #0d081f;
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .sim-box svg {
+      width: 100%;
+      height: auto;
+      max-height: 230px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .ctrl-row {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .ctrl-btn {
+      background: var(--card-alt);
+      color: #e5e7eb;
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .ctrl-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: #fff;
+      font-weight: bold;
+    }
+
+    .sim-info {
+      margin-top: 8px;
+      font-size: 0.79rem;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(124, 58, 237, 0.16);
+      color: #ede9fe;
+      text-align: right;
+    }
+
+    /* Accordion for Jobs & Appendices */
+    details {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      padding: 9px 12px;
+    }
+
+    summary {
+      font-weight: bold;
+      font-size: 0.85rem;
+      color: #e9d5ff;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    summary::after {
+      content: '▼';
+      font-size: 0.7rem;
+      color: var(--accent);
+    }
+
+    details[open] summary::after {
+      content: '▲';
+    }
+
+    details .detail-body {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: #e5e7eb;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.75rem;
+      background: var(--card-alt);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 7px 6px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: rgba(124, 58, 237, 0.32);
+      color: #f3e8ff;
+    }
+
+    /* Animations */
+    @keyframes blinkAnim {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.15; }
+    }
+
+    .blink {
+      animation: blinkAnim 1s infinite;
+    }
+
+    .smooth {
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Calculator Inputs */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .calc-grid input, .calc-grid select {
+      width: 100%;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+
+    .calc-result {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid var(--green);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: #6ee7b7;
+      font-weight: bold;
+    }
+
+    /* Bottom Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(11, 7, 25, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      z-index: 200;
+    }
+
+    .pdf-btn {
+      flex: 1;
+      background: linear-gradient(90deg, #7c3aed, #9333ea);
+      color: #fff;
+      text-decoration: none;
+      text-align: center;
+      padding: 11px;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 0.86rem;
+      box-shadow: 0 4px 15px rgba(124, 58, 237, 0.45);
+    }
+
+    .hidden-search {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <h1>🚆 مقررات عمومی سیر و حرکت راه‌آهن ج.ا.ا</h1>
+        <div class="header-sub">ویرایش شهریور ۱۴۰۴ • دوره آزمایشی (کامل ۱۰ فصل و ۴۶ پیوست)</div>
+      </div>
+      <span class="badge">@seir_harekat</span>
+    </div>
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="جستجوی فوری در تمام ۲۹۱ صفحه (ماده، چراغ، دالگاژ، ATC، گاباری...)" onkeyup="filterAll()" />
+    </div>
+  </div>
+
+  <div class="nav-scroll">
+    <button class="nav-btn active" onclick="openChapter('ch1', this)">فصل ۱: تعاریف</button>
+    <button class="nav-btn" onclick="openChapter('ch2', this)">فصل ۲: شرح وظایف</button>
+    <button class="nav-btn" onclick="openChapter('ch3', this)">فصل ۳: علائم و تابلوها</button>
+    <button class="nav-btn" onclick="openChapter('ch4', this)">فصل ۴: تجهیزات رادیویی</button>
+    <button class="nav-btn" onclick="openChapter('ch5', this)">فصل ۵: عملیات ایستگاه</button>
+    <button class="nav-btn" onclick="openChapter('ch6', this)">فصل ۶: قبول و اعزام</button>
+    <button class="nav-btn" onclick="openChapter('ch7', this)">فصل ۷: عملیات بلاک</button>
+    <button class="nav-btn" onclick="openChapter('ch8', this)">فصل ۸: ATC و بلاک میانی</button>
+    <button class="nav-btn" onclick="openChapter('ch9', this)">فصل ۹: کالای خطرناک</button>
+    <button class="nav-btn" onclick="openChapter('ch10', this)">فصل ۱۰: جداول و پیوست‌ها</button>
+  </div>
+
+  <div class="container">
+
+    <!-- ==================== فصل اول ==================== -->
+    <div id="ch1" class="chapter active">
+      <div class="card searchable">
+        <div class="card-title">📘 فصل اول: تعاریف و اصطلاحات کلیدی (ماده ۱-۱ تا ۱-۲۱۳)</div>
+        <div class="rule-box">
+          <strong>۱-۳ تا ۱-۱۵ | انواع ایستگاه‌ها و حدود ایستگاه</strong>
+          • <b>گار:</b> ترافیک بالا، مانور و تفکیک مستمر، خطوط قبول/اعزام مجزا از خطوط مانور، دنباله مانوری و حداقل <b>۲ لکوموتیو مانوری</b>.<br>
+          • <b>ایستگاه درجه ۱ (تشکیلاتی):</b> دارای دسته مانور، دپو، پست بازدید، خط تعمیر، ارتباطات و علائم.<br>
+          • <b>ایستگاه درجه ۲ و ۳:</b> درجه ۲ برای تلاقی/سبقت، اتصال/انفصال و بارگیری/مسافر؛ درجه ۳ برای تلاقی/سبقت و انفصال واگن تعمیری.<br>
+          • <b>ایستگاه رابط / موقت / اضطراری / بسته / توقفگاه:</b> رابط (موقت بین حداقل ۳ ایستگاه بدون خط فرعی)، موقت (دارای کیلومتر مشخص هنگام تعمیر/حادثه)، اضطراری (در محور دوخطه با سوزن‌های رابط طرفین).<br>
+          • <b>حدود ایستگاه:</b> در سیستم علائم الکتریکی حدفاصل <b>دو چراغ سه‌نمای ورودی</b> طرفین؛ و در سیستم جواز راه آزاد / میله راهنما حدفاصل <b>دو تابلوی حدود ایستگاه (ح-ا)</b>.
+        </div>
+        <div class="rule-box">
+          <strong>۱-۱۷ تا ۱-۳۸ | خطوط ایستگاه و بلاک</strong>
+          • <b>خط اصلی و فرعی:</b> خط واقع در امتداد خط بین دو ایستگاه مجاور = خط اصلی؛ سایر خطوط = خط فرعی.<br>
+          • <b>خط فرار و خط تامین:</b> خط فرار همیشه باید آزاد باشد (توقف ممنوع، انتها دپوی شن و ماسه). خط تامین در دنباله خطوط فرعی ایستگاه‌های علائمی یک‌خطه برای ورود همزمان در تلاقی احداث می‌شود.<br>
+          • <b>خط زوج و فرد:</b> در محورهای دوخطه، خط سمت راست جهت حرکت که با <b>افزایش کیلومتر از مبدا</b> توام باشد = <b>زوج</b> و سمت چپ آن = <b>فرد</b>.<br>
+          • <b>طول مفید خط:</b> فاصله بین دو علامت دگاژ یا دو چراغ حرکت مربوط به یک خط.<br>
+          • <b>بلاک و بلاک میانی:</b> قطعه خط بین حدود دو ایستگاه مجاور؛ در بلاک میانی هر بلاک به چند قسمت با چراغ دونما تقسیم می‌شود.
+        </div>
+        <div class="rule-box">
+          <strong>۱-۳۹ تا ۱-۴۳ | گاباری و فضای سازه</strong>
+          • <b>گاباری مجاز بارگیری:</b> حداکثر ابعاد فضایی که محموله روی واگن نباید از آن تجاوز کند.<br>
+          • <b>فضای آزاد گاباری:</b> فضای بین گاباری مجاز و فضای سازه (عبور با موافقت اداره کل سیر و حرکت).<br>
+          • <b>بارهای ترافیکی:</b> محمولاتی که وارد <b>فضای سازه</b> می‌شوند و نیازمند مجوز معاونت بازرگانی و بهره‌برداری هستند.
+        </div>
+        <div class="rule-box">
+          <strong>۱-۵۲ تا ۱-۶۵ | رنگ اسناد و برگه‌های عملیاتی</strong>
+          • <b>برگه تعمیرات آبی:</b> تعمیرات جاری واگن بدون انفصال از قطار.<br>
+          • <b>برگه تعمیرات زرد:</b> اعزام واگن تعمیری (ویژه/اساسی) به خط تعمیر.<br>
+          • <b>برگه تعمیرات قرمز:</b> واگن غیرقابل حرکت (حرکت تا خاتمه تعمیر اکیداً ممنوع).<br>
+          • <b>برگه خاتمه تعمیرات سفید:</b> صدور پس از پایان تعمیر واگن.<br>
+          • <b>جواز راه آزاد زوج:</b> <b>آبی‌رنگ</b> &nbsp;|&nbsp; <b>جواز راه آزاد فرد:</b> <b>سفید‌رنگ</b> &nbsp;|&nbsp; <b>حکم احتیاط:</b> <b>زرد‌رنگ</b>.
+        </div>
+        <div class="rule-box">
+          <strong>۱-۱۷۲ تا ۱-۱۹۰ | اصطلاحات ترمز و درصد وزن ترمز</strong>
+          • <b>ترمز مستقیم لکوموتیو:</b> ترمز سه‌دنده &nbsp;|&nbsp; <b>ترمز قطار:</b> ترمز شش‌دنده.<br>
+          • <b>فرمول درصد وزن ترمز قطار:</b> <code>(مجموع وزن ترمز قطار ÷ وزن قطار) × ۱۰۰</code><br>
+          • <b>ماده‌ها ۱-۲۰۱ تا ۱-۲۱۳:</b> تونل، ترانشه، گالری، آبرو، واریانت، لقی طوقه، بریدگی چرخ، مامور پاسور، واگنت (دومحوره سبک متصل به درزین).
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== فصل دوم ==================== -->
+    <div id="ch2" class="chapter">
+      <div class="card searchable">
+        <div class="card-title">👥 فصل دوم: وظایف عمومی و شرح وظایف مشاغل (ماده ۲ تا ۳۰)</div>
+        <div class="rule-box rule-danger">
+          <strong>ماده ۲ | الزامات عمومی و ممنوعیت‌ها برای کلیه کارکنان</strong>
+          • استفاده از <b>تلفن همراه، تبلت و لپ‌تاپ برای امور شخصی در حین انجام وظیفه ممنوع است</b> (ماده ۲-۵).<br>
+          • حمل و نگهداری مواد خطرناک و سریع‌الاشتعال در حین وظیفه ممنوع است (ماده ۲-۹).<br>
+          • ترک کشیک قبل از حضور کشیک بعدی و انجام تحویل و تحول ممنوع است (ماده ۲-۱۰).
+        </div>
+
+        <details open>
+          <summary>ماده ۳ و ۴ | کنترل ترافیک مرکزی، منطقه و کنترل ناوگان</summary>
+          <div class="detail-body">
+            • حضور کنترلرها <b>نیم ساعت قبل از شروع کشیک</b> الزامی است.<br>
+            • اعلام تاخیر <b>بیش از ۳۰ دقیقه</b> قطارهای مسافری به ایستگاه‌ها، منطقه مجاور و مقامات (ماده ۳-۲-۶).<br>
+            • تغییر تلاقی یا سبقت فقط از طرف کنترلر کشیک به مسئول وقت ایستگاه / کاردان CTC ابلاغ می‌شود.
+          </div>
+        </details>
+
+        <details>
+          <summary>ماده ۵، ۶ و ۷ | رئیس ایستگاه، مسئول/متصدی ترافیک و ماموران CTC</summary>
+          <div class="detail-body">
+            • حضور نیم ساعت قبل از کشیک؛ ثبت شماره پلمب اتاق اینترلاکینگ و دستگاه میله راهنما در دفتر کشیک.<br>
+            • مسئول/متصدی ترافیک موظف است هنگام عبور قطار روی سکو مستقر شده و ادوات محرکه و <b>علامت انتهایی</b> را بازدید کند.<br>
+            • در صورت خروج ضروری از دفتر پانل، قفل کردن دستگاه پانل الزامی است (ماده ۶-۱۹).<br>
+            • کاردان CTC در صورت توقف بیش از ۵ دقیقه خارج از برنامه وسیله نقلیه در بلاک/ایستگاه، موضوع را به کارشناس CTC اطلاع می‌دهد.
+          </div>
+        </details>
+
+        <details>
+          <summary>ماده ۸ تا ۱۱ | رئیس قطار باری، مسافری و آموزگاران</summary>
+          <div class="detail-body">
+            • <b>رئیس قطار باری:</b> نصب علامت انتهایی در سمت لکوموتیوران، کنترل ۲ عدد کفش خط در لکوموتیو، شرکت در آزمایش ترمز و اعلام بلند رنگ چراغ‌های علائم در کابین (مسئولیت مشترک دیده بانی با لکوموتیوران).<br>
+            • <b>رئیس قطار مسافری:</b> حضور <b>۱.۵ ساعت زودتر</b> از حرکت قطار؛ امضای ۳ نسخه حکم احتیاط؛ دریافت غرامت کشیدن بی‌مورد دستگیره خطر.
+          </div>
+        </details>
+
+        <details>
+          <summary>ماده ۱۲ تا ۱۴ | لکوموتیوران، کمک لکوموتیوران و راهبر سایر وسایل</summary>
+          <div class="detail-body">
+            • انجام <b>ترمزگیری هوایی آزمایشی</b> توسط لکوموتیوران در ۳ موقعیت (ماده ۱۲-۳۸):<br>
+              ۱) پس از حرکت از مبدا و عبور کامل از سوزن‌های خروجی؛<br>
+              ۲) بعد از توقف <b>بیش از ۲۰ دقیقه</b> (نماز، مبادله، تعویض مامور)؛<br>
+              ۳) قبل از ورود به خطوط دارای شیب.<br>
+            • حداکثر افراد مجاز در کابین لکوموتیو راهنما: <b>۵ نفر</b> (تردد در لکوموتیو یدک و کابین خلاف جهت ممنوع است).<br>
+            • در نمای قرمز چشمک‌زن (ورود به خط غیرعلائمی): حداکثر سرعت <b>۱۵ km/h</b> با علامت سوزنبان سر اولین سوزن دستی.<br>
+            • راهبر سایر وسایل نقلیه ریلی باید <b>۱ ساعت زودتر</b> از برنامه در محل حاضر شود.
+          </div>
+        </details>
+
+        <details>
+          <summary>ماده ۱۵ تا ۱۷ | سرمانورچی، مانورچی، سوزنبان و حفاظت فیزیکی</summary>
+          <div class="detail-body">
+            • حضور نیم ساعت قبل از کشیک. در مانور تا حداکثر ۱۰ واگن، سرمانورچی می‌تواند بدون بی‌سیم با یک مانورچی کار کند.<br>
+            • <b>سوزنبان:</b> استقرار کنار اولین سوزن ورودی در جهت مخالف متصدی ترافیک برای بازدید دوطرفه قطار. اگر فاصله ساختمان ایستگاه تا سوزن ورودی بیش از <b>۵۰۰ متر</b> باشد، سوزنبان در اتاقک سوزنبانی مستقر می‌شود.
+          </div>
+        </details>
+
+        <details>
+          <summary>ماده ۱۸ تا ۲۲ | پست بازدید، مامور فنی، برق/تهویه، مولد و مهمانداران</summary>
+          <div class="detail-body">
+            • <b>پست بازدید:</b> استقرار بازرس فنی و تعمیرکار در محل دگاژ ورودی خط قبولی؛ صدور برگه‌های تعمیراتی و جواز ترمز.<br>
+            • <b>مامور فنی و برق قطار مسافری:</b> حضور <b>۲ ساعت قبل از حرکت</b>؛ استقرار مامور فنی در آخرین کوپه آخرین سالن؛ تحویل و نصب چراغ انتهایی و کابل برق HEP.<br>
+            • <b>سرمهماندار و مهماندار:</b> حضور <b>۲ ساعت قبل از حرکت</b>؛ قفل کردن درب سرویس بهداشتی هنگام توقف در ایستگاه (به جز سالن‌های دارای مخزن سپتیک).
+          </div>
+        </details>
+
+        <details>
+          <summary>ماده ۲۳ تا ۳۰ | نگهداری خط، نگهبان ابنیه، راهدار، راهبان، علائم و ناظر بارگیری</summary>
+          <div class="detail-body">
+            • <b>خرابی راهبند گذرگاه:</b> صدور تلفنگرام تقلیل سرعت <b>۳۰ km/h</b> در محدوده گذرگاه.<br>
+            • <b>تجهیزات همراه راهبان (ماده ۲۸-۳):</b> پرچم سبز، ۲ پرچم قرمز، <b>۶ عدد ترقه</b>، حداقل <b>۲ عدد فشفشه</b>، آچار پیچ اتصال ریل، چراغ قوه، کبریت/فندک و کارت تعرفه؛ حرکت پیاده همواره از <b>سمت راست خط</b> روی شانه خاکریز.<br>
+            • <b>باطری تجهیزات علائم الکتریکی ایستگاه:</b> باید حداقل <b>۴ ساعت</b> سیستم را فعال نگه دارد (ماده ۲۹-۱۰).
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- ==================== فصل سوم ==================== -->
+    <div id="ch3" class="chapter">
+      <div class="card searchable">
+        <div class="card-title">🚦 شبیه‌ساز متحرک چراغ‌های علائم الکتریکی و فواصل نصب (ماده ۳۱)</div>
+        <div class="sim-box">
+          <svg viewBox="0 0 430 185">
+            <!-- خط ریل -->
+            <line x1="15" y1="125" x2="415" y2="125" stroke="#475569" stroke-width="5" />
+            <line x1="15" y1="125" x2="415" y2="125" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 6" />
+
+            <!-- ماگنت -->
+            <rect x="385" y="119" width="12" height="12" fill="#f59e0b" />
+            <text x="391" y="148" fill="#fcd34d" font-size="8.5" text-anchor="middle">ماگنت (150m)</text>
+
+            <!-- چراغ خبری -->
+            <rect x="330" y="55" width="14" height="36" rx="3" fill="#1e293b" stroke="#94a3b8" />
+            <line x1="337" y1="91" x2="337" y2="125" stroke="#94a3b8" stroke-width="2.5" />
+            <circle id="distG" cx="337" cy="64" r="4.5" fill="#10b981" />
+            <circle id="distY" cx="337" cy="80" r="4.5" fill="#334155" />
+            <text x="337" y="46" fill="#e9d5ff" font-size="9" text-anchor="middle">خبری</text>
+            <text x="292" y="142" fill="#93c5fd" font-size="8.5" text-anchor="middle">← 1350m →</text>
+
+            <!-- چراغ ورودی -->
+            <rect x="242" y="45" width="14" height="46" rx="3" fill="#1e293b" stroke="#94a3b8" />
+            <line x1="249" y1="91" x2="249" y2="125" stroke="#94a3b8" stroke-width="2.5" />
+            <circle id="homeG" cx="249" cy="54" r="4.5" fill="#10b981" />
+            <circle id="homeY" cx="249" cy="68" r="4.5" fill="#334155" />
+            <circle id="homeR" cx="249" cy="82" r="4.5" fill="#334155" />
+            <text x="249" y="36" fill="#e9d5ff" font-size="9" text-anchor="middle">ورودی</text>
+            <text x="195" y="142" fill="#93c5fd" font-size="8.5" text-anchor="middle">← 530m تا سوزن →</text>
+
+            <!-- چراغ بلاک -->
+            <rect x="145" y="55" width="14" height="36" rx="3" fill="#1e293b" stroke="#94a3b8" />
+            <line x1="152" y1="91" x2="152" y2="125" stroke="#94a3b8" stroke-width="2.5" />
+            <circle id="blkG" cx="152" cy="64" r="4.5" fill="#10b981" />
+            <circle id="blkR" cx="152" cy="80" r="4.5" fill="#334155" />
+            <text x="152" y="46" fill="#e9d5ff" font-size="9" text-anchor="middle">بلاک (315m)</text>
+
+            <!-- چراغ مانوری ورودی -->
+            <rect x="75" y="55" width="14" height="36" rx="3" fill="#1e293b" stroke="#94a3b8" />
+            <line x1="82" y1="91" x2="82" y2="125" stroke="#94a3b8" stroke-width="2.5" />
+            <circle id="shuntLamp" cx="82" cy="73" r="5" fill="#10b981" />
+            <text x="82" y="46" fill="#e9d5ff" font-size="8.5" text-anchor="middle">مانوری (15m)</text>
+
+            <!-- قطار -->
+            <rect x="28" y="108" width="38" height="14" rx="3" fill="#8b5cf6" stroke="#fff" />
+          </svg>
+          <div class="ctrl-row">
+            <button class="ctrl-btn active" onclick="setSignalState('clear', this)">مسیر باز (سبز)</button>
+            <button class="ctrl-btn" onclick="setSignalState('caution', this)">احتیاط (ورودی زرد)</button>
+            <button class="ctrl-btn" onclick="setSignalState('stop', this)">توقف (ورودی قرمز)</button>
+            <button class="ctrl-btn" onclick="setSignalState('nonInterlocked', this)">خط غیرعلائمی (قرمز چشمک‌زن)</button>
+          </div>
+          <div class="sim-info" id="signalDesc">
+            <b>نمای سبز:</b> مسیر تا چراغ بعدی آزاد است. چراغ خبری در فاصله <b>۱۳۵۰ متری</b> چراغ ورودی و چراغ ورودی در فاصله حداقل <b>۵۳۰ متری</b> سوزن ورودی نصب می‌شود.
+          </div>
+        </div>
+      </div>
+
+      <div class="card searchable">
+        <div class="card-title">🚧 شبیه‌ساز متحرک سیمافور و تابلوهای تقلیل سرعت (ماده ۳۱-۱۵ و ۳۲)</div>
+        <div class="sim-box">
+          <svg viewBox="0 0 420 160">
+            <!-- سیمافور -->
+            <line x1="65" y1="25" x2="65" y2="135" stroke="#cbd5e1" stroke-width="4" />
+            <g id="semArm" transform="rotate(0 65 35)" class="smooth">
+              <rect x="65" y="31" width="52" height="8" rx="2" fill="#ef4444" stroke="#fff" stroke-width="1" />
+              <rect x="98" y="31" width="8" height="8" fill="#fff" />
+            </g>
+            <circle cx="65" cy="35" r="5" fill="#f59e0b" />
+            <text id="semText" x="65" y="150" fill="#ef4444" font-size="9.5" text-anchor="middle" font-weight="bold">سیمافور: زاویه ۹۰° (ایست)</text>
+
+            <!-- تابلوهای تقلیل سرعت -->
+            <line x1="150" y1="115" x2="405" y2="115" stroke="#64748b" stroke-width="4" />
+            <rect x="335" y="106" width="55" height="18" rx="4" fill="rgba(239,68,68,0.3)" stroke="#ef4444" />
+            <text x="362" y="118" fill="#fca5a5" font-size="8" text-anchor="middle">محل خرابی خط</text>
+
+            <!-- تابلو نزدیک شدن 1000m -->
+            <rect x="165" y="55" width="22" height="22" fill="#fff" stroke="#000" />
+            <circle cx="176" cy="66" r="8" fill="#facc15" stroke="#000" />
+            <line x1="176" y1="77" x2="176" y2="115" stroke="#94a3b8" stroke-width="2" />
+            <text x="176" y="46" fill="#fde047" font-size="8" text-anchor="middle">نزدیک شدن (1000m)</text>
+
+            <!-- تابلو 30 در 600m -->
+            <circle cx="245" cy="66" r="10" fill="#facc15" stroke="#fff" stroke-width="2" />
+            <line x1="245" y1="76" x2="245" y2="115" stroke="#94a3b8" stroke-width="2" />
+            <text x="245" y="46" fill="#fde047" font-size="8" text-anchor="middle">تقلیل ۳۰ (600m)</text>
+
+            <!-- تابلو 15 در 100m -->
+            <circle cx="305" cy="54" r="8" fill="#facc15" stroke="#fff" stroke-width="1.5" />
+            <circle cx="305" cy="71" r="8" fill="#facc15" stroke="#fff" stroke-width="1.5" />
+            <line x1="305" y1="79" x2="305" y2="115" stroke="#94a3b8" stroke-width="2" />
+            <text x="305" y="40" fill="#fde047" font-size="8" text-anchor="middle">تقلیل ۱۵ (100m)</text>
+          </svg>
+          <div class="ctrl-row">
+            <button class="ctrl-btn active" onclick="setSemaphore(90, this)">سیمافور ۹۰° (ایست)</button>
+            <button class="ctrl-btn" onclick="setSemaphore(135, this)">سیمافور ۱۳۵° (عبور آزاد)</button>
+          </div>
+          <div class="sim-info">
+            <b>فواصل نصب تابلوها:</b> نزدیک شدن به تقلیل سرعت = <b>۱۰۰۰ متر</b> قبل از اولین تابلو | تقلیل سرعت ۳۰ = <b>۶۰۰ متر</b> قبل از محل خرابی | تقلیل سرعت ۱۵ = <b>۱۰۰ متر</b> قبل از محل خرابی (پشت تابلوها سبز شبرنگ است و افزایش سرعت پس از عبور <b>آخرین محور</b> مجاز است).
+          </div>
+        </div>
+
+        <div class="rule-box">
+          <strong>خلاصه سایر تابلوها و علامات حیاتی فصل سوم (ماده ۳۲ و ۳۳)</strong>
+          • <b>تابلوهای محدودیت سرعت (۶۰، ۹۰، ۱۲۰):</b> فاصله تا محل محدودیت بر حسب سرعت بلاک: بلاک ۱۶۰ ← (۱۲۰: ۵۰۰m / ۹۰: ۸۰۰m / ۶۰: ۱۰۰۰m) | بلاک ۱۴۰ ← (۱۲۰: ۳۰۰m / ۹۰: ۶۰۰m / ۶۰: ۹۰۰m) | بلاک ۱۲۰ ← (۹۰: ۴۵۰m / ۶۰: ۷۰۰m) | بلاک ۹۰ ← (۶۰: ۴۰۰m).<br>
+          • <b>گذرگاه هم‌سطح:</b> تابلو ضربدری ریلی در <b>۱۰۰۰ متری</b>؛ تابلوهای جاده‌ای در <b>۳۰۰، ۲۰۰ و ۱۰۰ متری</b>؛ تیرک راهبند به فاصله <b>۳.۵ متر</b> از ریل.<br>
+          • <b>دگاژ خطی:</b> در محلی که فاصله محور تا محور دو خط مجاور <b>۳.۵ متر</b> باشد نصب می‌شود.<br>
+          • <b>تابلوی حوزه استحفاظی (ماده ۳۲-۱۷):</b> در فاصله <b>۲۰۵۰ متری</b> سرسوزن ورودی ایستگاه مرزی.<br>
+          • <b>تابلوی مامور در خط (ماده ۳۲-۱۸):</b> مثلث سفید با حاشیه قرمز در <b>۱۰۰۰ متری</b> دو طرف محل عملیات.<br>
+          • <b>علامت انتهایی قطار (ماده ۳۳-۱۷):</b> ابعاد ۲۰×۲۰×۸ سانتی‌متر؛ رنگ <b>آبی چراغ باید همواره به سمت لکوموتیوران</b> باشد. (خودکشش و لکوموتیو منفرد نیاز به علامت انتهایی ندارد).<br>
+          • <b>سوت‌های مانور (ماده ۳۳-۲۱):</b> حرکت به جلو = <b>۱ سوت کوتاه</b> | حرکت به عقب = <b>۲ سوت کوتاه</b> | سوت حرکت = <b>۱ سوت بلند</b>.
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== فصل چهارم ==================== -->
+    <div id="ch4" class="chapter">
+      <div class="card searchable">
+        <div class="card-title">📻 فصل چهارم: تجهیزات رادیویی و شبکه ترانک (ماده ۳۴)</div>
+        <div class="rule-box">
+          <strong>ضوابط بهره‌برداری از بی‌سیم و شبکه ترانک / کانونشنال</strong>
+          • در قطار مسافری، راهبر کلیه مکالمات ایستگاه/کنترل را به رئیس قطار منتقل و پاسخ وی را مخابره می‌کند (ماده ۳۴-۲-۲).<br>
+          • در قطار با بیش از یک لکوموتیو، <b>لکوموتیو راهنما</b> ملاک عمل است؛ در صورت خرابی بی‌سیم آن، با مانور لکوموتیو دارای بی‌سیم سالم در جلو قرار می‌گیرد (ماده ۳۴-۲-۴).<br>
+          • استفاده از تلفن ماهواره‌ای فقط در صورت نبود پوشش شبکه رادیویی و GSM مجاز است (ماده ۳۴-۲-۱۰).<br>
+          • اعزام لکوموتیو/خودکشش فاقد بی‌سیم یا با بی‌سیم معیوب از ایستگاه دارای دپوی نت تجهیزات رادیویی ممنوع است (ماده ۳۴-۲-۲۷).<br>
+          • <b>مدت نگهداری فایل ضبط مکالمات:</b> حداقل <b>۱۵ روز</b> به صورت کدشده و محرمانه (ماده ۳۴-۳-۱).
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== فصل پنجم ==================== -->
+    <div id="ch5" class="chapter">
+      <div class="card searchable">
+        <div class="card-title">🚉 فصل پنجم: عملیات ایستگاه، مانور، آزمایش ترمز و سرعت (ماده ۳۵ تا ۴۱)</div>
+        <div class="rule-box">
+          <strong>ماده ۳۵ | قوانین و سرعت‌های عملیات مانور</strong>
+          • حداکثر سرعت مانور عادی: <b>۳۰ کیلومتر بر ساعت</b>.<br>
+          • مانور با نمای زرد چشمک‌زن یا واگن‌های حامل کالای خطرناک: حداکثر <b>۱۵ کیلومتر بر ساعت</b>.<br>
+          • انفصال و توقف واگن در خطوط با شیب بیش از <b>۵ در هزار ممنوع</b> است. در شیب ۲.۵ تا ۵ در هزار با مجوز کنترل ترافیک و حداکثر سرعت مانور <b>۲۰ km/h</b> مجاز است.<br>
+          • <b>مانور گسیخته ضربه‌ای ممنوع است</b> (ماده ۳۵-۱-۲۶).<br>
+          • مانور با دستگاه دومنظوره (ریلی-جاده‌ای): حداکثر شیب ۲.۵ در هزار، حداکثر <b>۲۰۰ تن یا ۵ واگن</b> و حداکثر سرعت <b>۶ km/h</b> (ماده ۳۵-۴).
+        </div>
+        <div class="rule-box">
+          <strong>ماده ۳۶ و ۳۷ | تنظیم و آرایش قطار و واگن حمل خودرو</strong>
+          • حداکثر اتصال <b>۴ لکوموتیو سرد</b> یا <b>۲ لکوموتیو گرم</b> بعد از لکوموتیو راهنما (ماده ۳۶-۱-۳).<br>
+          • <b>اختلاف مراکز تامپون:</b> قطار مسافری حداکثر <b>۸۵ میلی‌متر</b> | قلاب اتوماتیک باری حداکثر <b>۱۰۰ میلی‌متر</b> | اتصال لکوموتیوها حداکثر <b>۱۲۵ میلی‌متر</b>.<br>
+          • حداکثر تعداد واگن قابل اتصال بعد از آخرین سالن مسافری (محل مامور فنی): <b>۳ واگن</b> (ماده ۳۶-۱-۱۸).<br>
+          • <b>واگن سالن شیر بسته (ماده ۳۶-۲-۱):</b> در ایستگاه دارای پست بازدید ممنوع؛ در موارد استثناء در حین آزمایش ترمز: مسافری حداکثر <b>۱ سالن</b> (با مجوز معاون بهره‌برداری)، باری برنامه‌ای حداکثر <b>۱ واگن</b> (مدیرکل منطقه)، باری غیربرنامه‌ای حداکثر <b>۳ واگن</b> به صورت توزیع‌شده.<br>
+          • <b>حداقل محور ترمز دستی قطار (ماده ۳۶-۲-۵):</b> شیب ۰ تا ۲.۵ در هزار = هر ۳۰۰ تن ۱ محور | ۲.۵ تا ۵ در هزار = هر ۱۵۰ تن ۱ محور | ۵ تا ۱۸ در هزار = هر ۱۰۰ تن ۱ محور | بالای ۱۸ در هزار = هر ۵۰ تن ۱ محور.<br>
+          • <b>واگن حمل خودرو (ماده ۳۷):</b> حداکثر سوخت باک <b>۲۵٪</b>، جدا کردن و عایق‌بندی سرباطری، خالی بودن کامل مخزن گاز CNG/LPG، مهار با کفشک و وجود حداقل ۲ کپسول اطفاء حریق پودری.
+        </div>
+        <div class="rule-box">
+          <strong>ماده ۳۸ تا ۴۱ | آزمایش ترمز، پایش سرعت و اتصال/انفصال</strong>
+          • <b>فشار انتهای قطار هنگام آزمایش ترمز:</b> مشاهده حداقل فشار <b>۴.۸ بار</b> روی فشارسنج (مانومتر) انتهایی قبل از فرمان آزادسازی (ماده ۳۹-۱-۵).<br>
+          • <b>توقف بیش از ۱۰ ساعت</b> واگن‌ها در ایستگاه فاقد پست بازدید (در شیب تا ۱۸ در هزار): آزمایش ترمز توسط رئیس قطار و لکوموتیوران تا اولین پست بازدید مجاز است (ماده ۳۹-۷).<br>
+          • <b>موارد ابطال جواز ترمز (ماده ۳۹-۱۲):</b> اتصال/انفصال واگن یا لکوموتیو، بستن/باز کردن شیر ترمز، تغییر دستگیره‌های باردار/خالی یا GPR، و اتصال/انفصال لوله‌های هوا.<br>
+          • <b>اعزام لکوموتیو منفرد / چندواحدی (ماده ۴۰-۶):</b> باید به همراه <b>رئیس قطار یا کمک لکوموتیوران</b> اعزام شود.
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== فصل ششم ==================== -->
+    <div id="ch6" class="chapter">
+      <div class="card searchable">
+        <div class="card-title">🚦 فصل ششم: قبول و اعزام وسایل نقلیه ریلی (ماده ۴۲ تا ۵۳)</div>
+        <div class="rule-box">
+          <strong>ماده ۴۲ تا ۴۶ | سیستم‌های جواز راه آزاد، میله راهنما و علائم الکتریکی</strong>
+          • <b>شماره‌های راه آزاد:</b> تقاضای راه آزاد = <b>عدد فرد</b> | موافقت با تقاضا = <b>عدد زوج</b> | شماره حرکت = <b>عدد فرد</b> | شماره ورود = <b>عدد زوج</b>.<br>
+          • <b>میله راهنما:</b> اگر تعداد میله‌های یک دستگاه به <b>۵ عدد</b> کاهش یابد، با حضور مامور علائم و باز کردن پلمب تعدیل انجام می‌شود (ماده ۴۳-۲۵). بین ایستگاه‌های دارای میله راهنمای یک سری باید حداقل <b>۳ ایستگاه</b> فاصله باشد.<br>
+          • <b>علائم الکتریکی:</b> خاموش بودن چراغ علائم الکتریکی همواره <b>نمای قرمز (ایست)</b> تلقی می‌شود (ماده ۴۴-۹). نگهداری ۲ هندل و ۲ کلید قطع/وصل برق ماشین سوزن در جعبه پلمب‌شده دفتر ترافیک.<br>
+          • <b>ریست محورشمار بلاک (ماده ۴۶):</b> پس از اطمینان از آزادی بلاک و دریافت مجوز مسئول وقت ایستگاه / CTC، کنتورهای دو طرف بلاک صفر شده و اولین وسیله با <b>جواز راه آزاد</b> اعزام می‌شود.
+        </div>
+        <div class="rule-box rule-warn">
+          <strong>ماده ۴۷ تا ۵۰ | تلاقی/سبقت، حکم احتیاط، بلاک نامتعارف و قطع ارتباط</strong>
+          • <b>اولویت ورود در تلاقی (بدون خط تامین):</b> قطاری که <b>از سمت فراز</b> در حرکت است اولویت ورود دارد (ماده ۴۷-۲).<br>
+          • <b>قطع ارتباط در محور یک‌خطه (ماده ۵۰):</b> کلیه وسایل نقلیه <b>زوج متوقف</b> و وسایل نقلیه <b>فرد</b> با حکم احتیاط، حداکثر سرعت <b>۳۰ km/h</b> و فاصله زمانی حداقل <b>۴۰ دقیقه</b> اعزام می‌شوند. در محور دوخطه هر وسیله از بلاک متعارف خود با فاصله <b>۴۰ دقیقه</b> و سرعت <b>۳۰ km/h</b> اعزام می‌شود (اعزام نامتعارف ممنوع).
+        </div>
+        <div class="rule-box">
+          <strong>ماده ۵۱ تا ۵۳ | قطارهای متراژی، دالگاژ و درزین</strong>
+          • <b>دالگاژ (ماده ۵۲):</b> استفاده از لکوموتیو گرم در انتهای قطار با مجوز معاونت بازرگانی و بهره‌برداری. <b>دالگاژ قطاری که در انتهای آن واگن دومحوره است ممنوع است</b>. وزن لکوموتیو دالگاژی به وزن قطار اضافه می‌شود اما <b>وزن ترمز آن محاسبه نمی‌شود</b>. لوله هوای لکوموتیو دالگاژی به قطار متصل نمی‌شود.<br>
+          • <b>درزین (ماده ۵۳):</b> حداکثر اتصال <b>۳ دستگاه درزین</b> به یکدیگر (با موتور روشن و راهبر در هر درزین). سوار شدن افراد روی واگنت ممنوع است.
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== فصل هفتم ==================== -->
+    <div id="ch7" class="chapter">
+      <div class="card searchable">
+        <div class="card-title">🚧 شبیه‌ساز متحرک مسدودی خط در مواقع خطر (ماده ۵۵-۹)</div>
+        <div class="sim-box">
+          <svg viewBox="0 0 430 145">
+            <line x1="15" y1="95" x2="415" y2="95" stroke="#64748b" stroke-width="5" />
+            <!-- محل خطر -->
+            <rect x="20" y="85" width="55" height="20" rx="4" fill="rgba(239,68,68,0.35)" stroke="#ef4444" />
+            <text x="47" y="98" fill="#fca5a5" font-size="8.5" text-anchor="middle" font-weight="bold">محل خطر</text>
+
+            <!-- پرچم قرمز / فشفشه در 200m -->
+            <line x1="135" y1="55" x2="135" y2="95" stroke="#ef4444" stroke-width="3" />
+            <polygon points="135,55 155,62 135,69" fill="#ef4444" />
+            <text x="105" y="114" fill="#93c5fd" font-size="8.5" text-anchor="middle">← 200 متر →</text>
+            <text x="142" y="45" fill="#fca5a5" font-size="8.5" text-anchor="middle">پرچم قرمز / فشفشه</text>
+
+            <!-- ۳ عدد ترقه در 1000m با فاصله 15m -->
+            <circle cx="285" cy="92" r="5" fill="#f59e0b" class="blink" />
+            <circle cx="305" cy="98" r="5" fill="#f59e0b" class="blink" />
+            <circle cx="325" cy="92" r="5" fill="#f59e0b" class="blink" />
+            <text x="210" y="114" fill="#93c5fd" font-size="8.5" text-anchor="middle">← 1000 متر →</text>
+            <text x="305" y="75" fill="#fde047" font-size="8.5" text-anchor="middle">۳ ترقه (فواصل ۱۵ متر)</text>
+
+            <!-- قطار -->
+            <rect x="355" y="78" width="48" height="14" rx="3" fill="#8b5cf6" stroke="#fff" />
+          </svg>
+          <div class="sim-info">
+            <b>ماده ۵۵-۹ (نحوه مسدودی خط توسط راهبان، راهدار و نگهبان ابنیه):</b><br>
+            ۱) نصب پرچم قرمز (روز) یا فشفشه روشن (شب) در <b>۲۰۰ متری</b> محل خطر.<br>
+            ۲) نصب <b>۳ عدد ترقه</b> در <b>۱۰۰۰ متری</b> پرچم/فشفشه و به فواصل <b>۱۵ متر</b> از یکدیگر (ترقه اول و سوم روی ریل سمت راهبر و ترقه دوم روی ریل مقابل).
+          </div>
+        </div>
+      </div>
+
+      <div class="card searchable">
+        <div class="card-title">🛠️ فصل هفتم: عملیات بلاک، ایستگاه موقت، امداد، فرار و گسیختگی (ماده ۵۴ تا ۷۰)</div>
+        <div class="rule-box">
+          <strong>ماده ۵۴ تا ۵۸ | ایستگاه موقت، واریانت و سوزن در بلاک</strong>
+          • <b>تعداد ایستگاه موقت (ماده ۵۴-۹):</b> به ازای هر <code>N</code> وسیله نقلیه وارد شده به بلاک مسدود، تعداد <code>N - 1</code> ایستگاه موقت تشکیل می‌شود.<br>
+          • <b>واریانت (ماده ۵۷):</b> حداکثر سرعت در بلاک منتهی به واریانت: مسافری <b>۹۰ km/h</b> و باری <b>۶۰ km/h</b>.<br>
+          • <b>سوزن در بلاک (ماده ۵۸):</b> نصب دائم ممنوع؛ نصب موقت با مجوز معاونت بازرگانی و بهره‌برداری و استقرار نگهبان الزامی است.
+        </div>
+        <div class="rule-box rule-warn">
+          <strong>ماده ۶۴ | قطار در راه مانده، امداد و مراجعت</strong>
+          • <b>سرعت لکوموتیو امداد:</b> در بلاک قطار در راه مانده حداکثر <b>۵۰ km/h</b> و در فاصله <b>۲ کیلومتری</b> محل توقف حداکثر <b>۳۰ km/h</b>.<br>
+          • رئیس قطار در فاصله <b>۲۰۰ متری</b> به استقبال لکوموتیو امداد می‌رود و لکوموتیو امداد ۲۰۰ متر قبل از قطار توقف کامل می‌کند.<br>
+          • <b>ترتیب اتصال امداد (ماده ۶۴-۱-۸):</b> ابتدا لوله‌های هوا متصل و هواگیری و ترمزگیری انجام می‌شود و سپس قلاب بسته می‌شود.<br>
+          • <b>مراجعت به ایستگاه اعزام‌کننده:</b> حداکثر سرعت <b>۳۰ km/h</b>، استقرار رئیس قطار در انتهای قطار، توقف پشت حدود ایستگاه و ورود با سرعت حداکثر <b>۱۵ km/h</b>. <b>تقسیم قطار در بلاک ممنوع است</b>.
+        </div>
+        <div class="rule-box rule-danger">
+          <strong>ماده ۶۵ تا ۶۷ | افتادن تامپون، فرار وسیله نقلیه و گسیختگی قطار</strong>
+          • <b>افتادن تامپون / قطعه (ماده ۶۵):</b> اعزام درزین / ماشین مکانیزه / لکوموتیو منفرد با حکم احتیاط و حداکثر سرعت <b>۳۰ km/h</b> برای بازدید بلاک.<br>
+          • <b>اولویت هدایت وسیله نقلیه فراری در ایستگاه (ماده ۶۶-۵):</b><br>
+            ۱) هدایت به <b>خط فرار</b>؛<br>
+            ۲) هدایت به <b>خط کور</b> (مشروط به نبود واگن حامل مواد منفجره یا سریع‌الاشتعال)؛<br>
+            ۳) عبور دادن از <b>خط آزاد ایستگاه</b> به بلاک مقابل در صورت آزاد بودن؛<br>
+            ۴) ایجاد مانع (کیسه شن، کفش خط، تراورس، الوار) یا نیم‌باز گذاشتن سوزن ورودی برای خارج کردن از خط قبل از برخورد با قطارهای ایستگاه.<br>
+          • <b>گسیختگی قطار (ماده ۶۷):</b> در صورت فقدان علامت انتهایی، قطار گسیخته تلقی می‌شود. اعزام لکوموتیو امداد به همراه رئیس قطار در جهت شیب برای یافتن واگن‌های گسیخته با حداکثر سرعت <b>۱۵ km/h</b> انجام می‌شود.
+        </div>
+        <div class="rule-box">
+          <strong>ماده ۶۸ تا ۷۰ | قطار برف‌روب، ماشین‌آلات مکانیزه خط و محورهای در حال احداث</strong>
+          • <b>ماشین‌آلات مکانیزه خط (ماده ۶۹):</b> اتصال حداکثر <b>۳ دستگاه به صورت MDZ</b> تا شیب ۱۵ در هزار با سرعت حداکثر <b>۴۰ km/h</b> (در شیب بالای ۱۵ در هزار بصورت MDZ ممنوع).<br>
+          • سرعت سیر ماشین‌آلات مکانیزه در بلاک حداکثر <b>۶۰ km/h</b> و روی سوزن <b>۳۰ km/h</b> (ماشین اندازه‌گیری خط تا <b>۱۰۰ km/h</b>).<br>
+          • اعزام ماشین مکانیزه معیوب خاموش و بدون ترمز هوا در انتهای قطار باری (ماقبل واگن انتها): نیاز به حداقل <b>۱ واگن حایل خالی ترمزسالم</b> برای زیر ۵۰ تن و <b>۲ واگن حایل</b> برای ۵۰ تن به بالا.
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== فصل هشتم ==================== -->
+    <div id="ch8" class="chapter">
+      <div class="card searchable">
+        <div class="card-title">🖥️ شبیه‌ساز مداخله سرعت سیستم ATC (ماده ۷۱-۲-۲)</div>
+        <div class="sim-box">
+          <svg viewBox="0 0 420 155">
+            <rect x="20" y="25" width="380" height="42" rx="8" fill="#1e1b4b" stroke="#8b5cf6" />
+            <rect id="atcBar" x="24" y="29" width="80" height="34" rx="6" fill="#10b981" class="smooth" />
+            <text id="atcLabel" x="210" y="51" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">سرعت مجاز (وضعیت AUT)</text>
+
+            <text x="210" y="92" fill="#e9d5ff" font-size="10" text-anchor="middle">پارامترهای ۶گانه نمایشگر کابین: طول قطار • درصد وزن ترمز • حداکثر سرعت • نوع قطار • ساعت • قطر چرخ</text>
+            <text x="210" y="114" fill="#93c5fd" font-size="9.5" text-anchor="middle">بلاک میانی: سیر متوالی قطارها با حفظ حداقل یک بلاک میانی آزاد مجاز است (ماده ۷۲-۲-۲۳)</text>
+          </svg>
+          <div class="ctrl-row">
+            <button class="ctrl-btn active" onclick="setAtcStep(0, this)">سرعت مجاز (AUT)</button>
+            <button class="ctrl-btn" onclick="setAtcStep(3, this)">تجاوز تا +۳ km/h</button>
+            <button class="ctrl-btn" onclick="setAtcStep(6, this)">تجاوز تا +۶ km/h</button>
+            <button class="ctrl-btn" onclick="setAtcStep(9, this)">تجاوز تا +۹ km/h</button>
+            <button class="ctrl-btn" onclick="setAtcStep(12, this)">تجاوز تا +۱۲ km/h</button>
+          </div>
+          <div class="sim-info" id="atcDesc">
+            <b>وضعیت نظارت خودکار (AUT):</b> سرعت قطار بر اساس کدهای دریافتی از بالیزها و تجهیزات کنار خط کنترل می‌شود.
+          </div>
+        </div>
+      </div>
+
+      <div class="card searchable">
+        <div class="card-title">📡 فصل هشتم: ضوابط سیستم ATC، بلاک میانی و بهره‌برداری اولیه (ماده ۷۱ تا ۷۳)</div>
+        <div class="rule-box">
+          <strong>مدهای عملیاتی ATC و موارد خاموش کردن آن</strong>
+          • <b>وضعیت CTN (نظارت محدود):</b> انتخاب توسط راهبر با حداکثر سرعت <b>۳۰ km/h</b> (مسیر دریافت اطلاعات از کنار خط برقرار است).<br>
+          • <b>وضعیت MAN (نظارت توسط راهبر):</b> در ابتدای روشن شدن یا نبود اطلاعات از کنار خط؛ حداکثر سرعت <b>۳۰ km/h در ایستگاه</b> و <b>۵۰ km/h در بلاک</b>.<br>
+          • <b>سه حالت مجاز خاموش کردن ATC کابین با مجوز کنترل منطقه (ماده ۷۱-۲-۲۰):</b> ۱) خرابی ATC داخل کابین؛ ۲) حرکت لکوموتیو به صورت موتور به جلو یا دالگاژ؛ ۳) خرابی علائم الکتریکی.<br>
+          • توقف در بلاک به علت خرابی ATC و قطع تماس رادیویی: پس از <b>۱۵ دقیقه</b> انتظار، ادامه سیر با مد CTN/MAN با توجه به دید افقی.<br>
+          • <b>بلاک میانی (ماده ۷۲):</b> نمای خاموش چراغ بلاک میانی به منزله مسیر آزاد (سبز) است. درخواست اعزام از مبدا مستلزم آزاد بودن حداقل <b>۲ بلاک میانی</b> بعد از چراغ بلاک است.<br>
+          • <b>دوره بهره‌برداری آزمایشی سیستم علائم الکتریکی جدید (ماده ۷۳):</b> به مدت <b>۱۵ روز</b> (قابل تمدید فقط برای یک بار تا ۱۵ روز دیگر).
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== فصل نهم ==================== -->
+    <div id="ch9" class="chapter">
+      <div class="card searchable">
+        <div class="card-title">☢️ فصل نهم: مقررات حمل کالاهای خطرناک (ماده ۷۴)</div>
+        <div class="rule-box rule-danger">
+          <strong>الزامات ایمنی، بارگیری و آرایش قطارهای حامل کالاهای خطرناک</strong>
+          • استعمال دخانیات و افروختن آتش نزدیک واگن/محوطه کالای خطرناک ممنوع است.<br>
+          • <b>حجم بارگیری کالاهای خطرناک ویژه:</b> حداکثر <b>سه چهارم (۷۵٪)</b> حجم واگن مسقف تمام فلزی دربست.<br>
+          • <b>محل نصب برچسب خطر (ماده ۳۳-۱۸):</b> در دو طرف واگن، به فاصله <b>۱ متری از کلگی</b> و ارتفاع <b>۱ متری از شاسی</b>.<br>
+          • حمل واگن‌های حامل کالاهای خطرناک زوداشتعال (کلاس ۳) با واگن حامل <b>پنبه</b> در یک قطار ممنوع است (ماده ۷۴-۲-۱۴).<br>
+          • واگن‌های مسقف حامل کالاهای خطرناک ویژه <b>کلاس ۱ (منفجره) و کلاس ۷ (رادیواکتیو)</b> باید حداقل <b>۸ محور از لکوموتیو</b> فاصله داشته باشند و با قطارهای مسافری، قطارهای متراژی و بارهای خارج از گاباری حمل نمی‌شوند.<br>
+          • <b>واگن‌های مسقف چوبی حامل مواد محترقه/منفجره/زوداشتعال وارداتی:</b> استفاده از ترمز هوا و ترمز دستی آن‌ها ممنوع است (حداکثر ۱۲ محور متوالی بدون ترمز و حداکثر ۳۶ محور در کل قطار).<br>
+          • <b>مانور کالاهای خطرناک ویژه:</b> فقط با بی‌سیم (علامت دست ممنوع)، تامپون‌ها کاملاً چسبیده، حداکثر سرعت <b>۱۵ km/h</b> و ممنوعیت توقف روی چاله سرویس بازدید.
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== فصل دهم ==================== -->
+    <div id="ch10" class="chapter">
+      <div class="card searchable">
+        <div class="card-title">🧮 محاسبه‌گر سریع درصد وزن ترمز قطار (پیوست ۳۰ و ۳۱)</div>
+        <div class="calc-grid">
+          <input type="number" id="trainWeight" placeholder="وزن کل قطار (تن) مثلاً 1200" oninput="calcBrakePct()" />
+          <input type="number" id="brakeWeight" placeholder="مجموع وزن ترمز سالم (تن) مثلاً 650" oninput="calcBrakePct()" />
+        </div>
+        <div class="calc-result" id="brakeCalcOut">
+          درصد وزن ترمز قطار: — ٪ (حداقل برای شیب بالای ۲۵ در هزار باری: ۵۲٪ با سرعت ۴۵ km/h)
+        </div>
+      </div>
+
+      <div class="card searchable">
+        <div class="card-title">📊 جداول مرجع کلیدی از ۴۶ پیوست کتاب مقررات</div>
+
+        <details open>
+          <summary>پیوست ۳۲ | جدول وزن و وزن ترمز انواع لکوموتیوها</summary>
+          <div class="detail-body table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>مدل لکوموتیو</th>
+                  <th>وزن لکوموتیو (تن)</th>
+                  <th>وزن ترمز گرم (تن)</th>
+                  <th>وزن ترمز سرد (تن)</th>
+                  <th>ملاحظات</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><b>ER24PC (زیمنس)</b></td><td>۸۵</td><td>۱۲۷</td><td>۸۵</td><td>زیمنس</td></tr>
+                <tr><td><b>C30-7</b></td><td>۱۳۲</td><td>۸۲</td><td>۳۰</td><td>GE سری بالا</td></tr>
+                <tr><td><b>U30C</b></td><td>۱۲۰</td><td>۶۹</td><td>۲۵</td><td>GE سری پایین</td></tr>
+                <tr><td><b>GT26CW</b></td><td>۱۲۰</td><td>۸۳</td><td>۳۰</td><td>GM سنگین (سری ۷۰۰۰)</td></tr>
+                <tr><td><b>GT26CW-3</b></td><td>۱۲۰</td><td>۶۶</td><td>۳۲</td><td>GM سنگین با ترمز کنور</td></tr>
+                <tr><td><b>AD43C</b></td><td>۱۲۳</td><td>۶۸</td><td>۶۸</td><td>آلستوم</td></tr>
+                <tr><td><b>MAP24</b></td><td>۱۲۹</td><td>۶۰</td><td>۶۰</td><td>مپنا</td></tr>
+                <tr><td><b>DF8BI</b></td><td>۱۳۸</td><td>۵۳</td><td>۵۳</td><td>چینی</td></tr>
+                <tr><td><b>DF8DI</b></td><td>۱۳۵</td><td>۶۱</td><td>۶۱</td><td>چینی با ترمز کنور</td></tr>
+                <tr><td><b>CDN10</b></td><td>۱۳۸</td><td>۶۲</td><td>۶۲</td><td>چینی با ترمز کنور</td></tr>
+                <tr><td><b>G22 / G18 / G16 / G12 / G8</b></td><td>۷۵ / ۶۵ / ۱۰۳ / ۷۷ / ۷۳</td><td>۵۰ / ۵۰ / ۴۳ / ۷۰ / ۵۱</td><td>۱۷ / ۱۵ / ۲۵ / ۱۸ / ۱۷</td><td>لکوموتیوهای سبک و مانوری</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details>
+          <summary>پیوست ۳۴ | جدول حداکثر سرعت لکوموتیو منفرد (km/h)</summary>
+          <div class="detail-body table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>نوع لکوموتیو</th>
+                  <th>کابین به جلو (تا شیب ۱۵‰)</th>
+                  <th>کابین به جلو (بالای ۱۵‰)</th>
+                  <th>موتور به جلو (تا شیب ۱۵‰)</th>
+                  <th>موتور به جلو (بالای ۱۵‰)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><b>زیمنس</b></td><td>۱۰۰</td><td>۱۰۰</td><td>۹۰</td><td>۸۰</td></tr>
+                <tr><td><b>GT26, G22, برقی و آلستوم</b></td><td>۸۰</td><td>۶۰</td><td>۶۰</td><td>۵۰</td></tr>
+                <tr><td><b>GE, G12</b></td><td>۷۰</td><td>۵۵</td><td>۵۵</td><td>۴۵</td></tr>
+                <tr><td><b>چینی (DF8)</b></td><td>۵۰</td><td>۳۵</td><td>—</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details>
+          <summary>پیوست ۳۰ و ۳۱ | درصد وزن ترمز مورد نیاز قطارهای باری و مسافری</summary>
+          <div class="detail-body table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>شیب (در هزار)</th>
+                  <th>باری ۵۰ km/h (خط ترمز ۱۰۰۰m)</th>
+                  <th>باری ۷۰ km/h (خط ترمز ۱۰۰۰m)</th>
+                  <th>باری ۹۰ km/h (خط ترمز ۱۰۰۰m)</th>
+                  <th>مسافری ۱۲۰ km/h (خط ترمز ۱۲۰۰m)</th>
+                  <th>مسافری ۱۶۰ km/h (خط ترمز ۱۲۰۰m)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><b>۰ (مسطح)</b></td><td>۱۲٪</td><td>۳۰٪</td><td>۵۸٪</td><td>۸۲٪</td><td>۱۶۲٪</td></tr>
+                <tr><td><b>۵</b></td><td>۱۶٪</td><td>۳۷٪</td><td>۶۴٪</td><td>۸۹٪</td><td>۱۷۳٪</td></tr>
+                <tr><td><b>۱۰</b></td><td>۲۴٪</td><td>۴۶٪</td><td>۷۲٪</td><td>۹۹٪</td><td>۱۸۳٪</td></tr>
+                <tr><td><b>۱۵</b></td><td>۳۱٪</td><td>۵۴٪</td><td>۸۲٪</td><td>۱۰۷٪</td><td>۱۹۴٪</td></tr>
+                <tr><td><b>۲۰</b></td><td>۳۹٪</td><td>۶۲٪</td><td>۹۸٪</td><td>۱۱۴٪</td><td>—</td></tr>
+                <tr><td><b>۲۵</b></td><td>۴۸٪</td><td>۷۱٪</td><td>—</td><td>۱۲۳٪</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details>
+          <summary>پیوست ۱ و ۲ | گاباری مجاز بارگیری و فضای آزاد محورهای شبکه</summary>
+          <div class="detail-body">
+            • <b>راه‌آهن شمال (حداکثر طول واگن ۲۱m):</b> حد مجاز بارگیری تا ارتفاع <b>۴۴۰۰mm</b> (در عرض ۱۴۰۰mm) و عرض <b>۳۱۵۰mm</b> (در ارتفاع ۳۳۰۰mm) | فضای آزاد تا ارتفاع <b>۴۶۰۰mm</b>.<br>
+            • <b>راه‌آهن لرستان / جنوب:</b> حد مجاز ارتفاع <b>۴۴۰۰mm</b> | فضای آزاد تا ارتفاع <b>۴۷۰۰mm</b>.<br>
+            • <b>راه‌آهن آذربایجان (تیپ ۱):</b> حد مجاز ارتفاع <b>۴۵۰۰mm</b> | فضای آزاد تا ارتفاع <b>۴۹۰۰mm</b>.<br>
+            • <b>تیپ ۲ (محور سرخس - شورآب - بندرعباس):</b> حد مجاز ارتفاع <b>۴۸۰۰mm</b> | فضای آزاد تا ارتفاع <b>۵۲۰۰mm</b> (عبور از بافق-کاشمر و زیر پل روگذر گمرک بندرعباس ممنوع).<br>
+            • <b>تیپ ۳ (بندرعباس-شورآب، صیدآباد-شیراز، سیاه‌چشمه-رشت، سمنگان-کرمانشاه):</b> حد مجاز ارتفاع <b>۵۰۰۰mm</b> | فضای آزاد تا ارتفاع <b>۵۴۰۰mm</b>.<br>
+            • <b>محور بم - زاهدان:</b> حد مجاز ارتفاع <b>۵۰۰۰mm</b> | فضای آزاد تا ارتفاع <b>۵۸۰۰mm</b>.
+          </div>
+        </details>
+
+        <details>
+          <summary>پیوست ۴۲ تا ۴۶ | کلاس‌بندی ۹گانه کالاهای خطرناک و جداول SMGS / RID</summary>
+          <div class="detail-body">
+            • <b>کلاس ۱:</b> مواد منفجره و محصولات حاوی مواد منفجره (زیرکلاس‌های ۱.۱ تا ۱.۶).<br>
+            • <b>کلاس ۲:</b> گازهای متراکم، مایع‌شده یا حل‌شده تحت فشار (۲.۱ اشتعال‌پذیر، ۲.۲ غیرقابل اشتعال، ۲.۳ سمی).<br>
+            • <b>کلاس ۳:</b> مایعات زوداشتعال.<br>
+            • <b>کلاس ۴:</b> جامدات زوداشتعال (۴.۱)، مواد خودافروز (۴.۲) و واکنش‌دهنده با آب (۴.۳).<br>
+            • <b>کلاس ۵:</b> مواد اکسیدکننده (۵.۱) و پراکسیدهای آلی (۵.۲).<br>
+            • <b>کلاس ۶:</b> مواد سمی (۶.۱) و مواد مسری/عفونی (۶.۲).<br>
+            • <b>کلاس ۷:</b> مواد رادیواکتیو.<br>
+            • <b>کلاس ۸:</b> مواد سوزآور و خورنده.<br>
+            • <b>کلاس ۹:</b> سایر مواد و محصولات خطرناک.
+          </div>
+        </details>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="bottom-bar">
+    <a href="moghararat.pdf" class="pdf-btn" target="_blank">📖 مطالعه و دانلود فایل PDF کامل مقررات (۲۹۱ صفحه)</a>
+  </div>
+
+  <script>
+    function openChapter(chId, btn) {
+      document.querySelectorAll('.chapter').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(chId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function setSignalState(state, btn) {
+      btn.parentElement.querySelectorAll('.ctrl-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const distG = document.getElementById('distG');
+      const distY = document.getElementById('distY');
+      const homeG = document.getElementById('homeG');
+      const homeY = document.getElementById('homeY');
+      const homeR = document.getElementById('homeR');
+      const shunt = document.getElementById('shuntLamp');
+      const desc = document.getElementById('signalDesc');
+
+      shunt.classList.remove('blink');
+
+      if (state === 'clear') {
+        distG.setAttribute('fill', '#10b981'); distY.setAttribute('fill', '#334155');
+        homeG.setAttribute('fill', '#10b981'); homeY.setAttribute('fill', '#334155'); homeR.setAttribute('fill', '#334155');
+        shunt.setAttribute('fill', '#10b981');
+        desc.innerHTML = '<b>نمای سبز:</b> مسیر تا چراغ بعدی آزاد است. چراغ خبری در فاصله <b>۱۳۵۰ متری</b> چراغ ورودی و چراغ ورودی در فاصله حداقل <b>۵۳۰ متری</b> سوزن ورودی نصب می‌شود.';
+      } else if (state === 'caution') {
+        distG.setAttribute('fill', '#10b981'); distY.setAttribute('fill', '#334155');
+        homeG.setAttribute('fill', '#334155'); homeY.setAttribute('fill', '#f59e0b'); homeR.setAttribute('fill', '#334155');
+        shunt.setAttribute('fill', '#f59e0b');
+        desc.innerHTML = '<b>ورودی زرد (احتیاط):</b> وقتی چراغ ورودی زرد باشد، چراغ خبری همچنان <b>سبز</b> است (نمای سبز چراغ خبری به مفهوم سبز یا زرد بودن چراغ ورودی است).';
+      } else if (state === 'stop') {
+        distG.setAttribute('fill', '#334155'); distY.setAttribute('fill', '#f59e0b');
+        homeG.setAttribute('fill', '#334155'); homeY.setAttribute('fill', '#334155'); homeR.setAttribute('fill', '#ef4444');
+        shunt.setAttribute('fill', '#ef4444');
+        desc.innerHTML = '<b>ورودی قرمز (ایست کامل):</b> چراغ خبری نمای <b>زرد</b> نشان می‌دهد که به راهبر هشدار می‌دهد چراغ ورودی ایستگاه قرمز است و باید پشت آن متوقف شود.';
+      } else {
+        distG.setAttribute('fill', '#10b981'); distY.setAttribute('fill', '#334155');
+        homeG.setAttribute('fill', '#334155'); homeY.setAttribute('fill', '#f59e0b'); homeR.setAttribute('fill', '#334155');
+        shunt.setAttribute('fill', '#ef4444');
+        shunt.classList.add('blink');
+        desc.innerHTML = '<b>ورود به خط غیرعلائمی (قرمز چشمک‌زن):</b> چراغ مانوری ورودی (۱۵ متری سوزن) نمای <b>قرمز چشمک‌زن</b> می‌دهد؛ ورود با سرعت حداکثر <b>۱۵ km/h</b> و علامت سوزنبان سر اولین سوزن دستی انجام می‌شود.';
+      }
+    }
+
+    function setSemaphore(deg, btn) {
+      btn.parentElement.querySelectorAll('.ctrl-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const arm = document.getElementById('semArm');
+      const txt = document.getElementById('semText');
+      if (deg === 90) {
+        arm.setAttribute('transform', 'rotate(0 65 35)');
+        txt.setAttribute('fill', '#ef4444');
+        txt.textContent = 'سیمافور: زاویه ۹۰° (ایست)';
+      } else {
+        arm.setAttribute('transform', 'rotate(-45 65 35)');
+        txt.setAttribute('fill', '#10b981');
+        txt.textContent = 'سیمافور: زاویه ۱۳۵° (عبور آزاد)';
+      }
+    }
+
+    function setAtcStep(over, btn) {
+      btn.parentElement.querySelectorAll('.ctrl-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const bar = document.getElementById('atcBar');
+      const lbl = document.getElementById('atcLabel');
+      const desc = document.getElementById('atcDesc');
+
+      if (over === 0) {
+        bar.setAttribute('width', '80'); bar.setAttribute('fill', '#10b981');
+        lbl.textContent = 'سرعت مجاز (وضعیت AUT)';
+        desc.innerHTML = '<b>وضعیت نظارت خودکار (AUT):</b> سرعت قطار بر اساس کدهای دریافتی از بالیزها و تجهیزات کنار خط کنترل می‌شود.';
+      } else if (over === 3) {
+        bar.setAttribute('width', '150'); bar.setAttribute('fill', '#38bdf8');
+        lbl.textContent = '+۳ km/h : هشدار صوتی';
+        desc.innerHTML = '<b>ماده ۷۱-۲-۲ (الف):</b> تجاوز از سرعت مجاز تا <b>۳ کیلومتر بر ساعت</b> ← فعال شدن <b>هشدار صوتی</b> در کابین.';
+      } else if (over === 6) {
+        bar.setAttribute('width', '225'); bar.setAttribute('fill', '#f59e0b');
+        lbl.textContent = '+۶ km/h : قطع نیروی کشش';
+        desc.innerHTML = '<b>ماده ۷۱-۲-۲ (ب):</b> تجاوز از سرعت مجاز تا <b>۶ کیلومتر بر ساعت</b> ← <b>قطع خودکار نیروی کشش</b>.';
+      } else if (over === 9) {
+        bar.setAttribute('width', '300'); bar.setAttribute('fill', '#f97316');
+        lbl.textContent = '+۹ km/h : اعمال ترمز سرویس';
+        desc.innerHTML = '<b>ماده ۷۱-۲-۲ (پ):</b> تجاوز از سرعت مجاز تا <b>۹ کیلومتر بر ساعت</b> ← <b>اعمال ترمز سرویس</b>.';
+      } else {
+        bar.setAttribute('width', '372'); bar.setAttribute('fill', '#ef4444');
+        lbl.textContent = '+۱۲ km/h : اعمال ترمز اضطراری!';
+        desc.innerHTML = '<b>ماده ۷۱-۲-۲ (ت):</b> تجاوز از سرعت مجاز تا <b>۱۲ کیلومتر بر ساعت</b> ← <b>اعمال ترمز اضطراری</b> تا توقف قطار.';
+      }
+    }
+
+    function calcBrakePct() {
+      const w = parseFloat(document.getElementById('trainWeight').value);
+      const bw = parseFloat(document.getElementById('brakeWeight').value);
+      const out = document.getElementById('brakeCalcOut');
+      if (w > 0 && bw >= 0) {
+        const pct = ((bw / w) * 100).toFixed(1);
+        out.textContent = `درصد وزن ترمز قطار: ${pct}٪ (با جدول پیوست ۳۰/۳۱ مطابقت دهید)`;
+      } else {
+        out.textContent = 'درصد وزن ترمز قطار: — ٪ (حداقل برای شیب بالای ۲۵ در هزار باری: ۵۲٪ با سرعت ۴۵ km/h)';
+      }
+    }
+
+    function filterAll() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const cards = document.querySelectorAll('.searchable');
+      const chapters = document.querySelectorAll('.chapter');
+
+      if (!q) {
+        cards.forEach(c => c.classList.remove('hidden-search'));
+        chapters.forEach(ch => ch.classList.remove('active'));
+        document.querySelector('.nav-btn.active').click();
+        return;
+      }
+
+      chapters.forEach(ch => ch.classList.add('active'));
+      cards.forEach(card => {
+        if (card.innerText.toLowerCase().includes(q)) {
+          card.classList.remove('hidden-search');
+        } else {
+          card.classList.add('hidden-search');
+        }
+      });
+    }
+  </script>
+</body>
+</html>
