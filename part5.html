@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بخش ۵ مقررات عمومی سیر و حرکت (۱۴۰۴)</title>
+  <style>
+    body {
+      background: #0b0719;
+      color: #f3f4f6;
+      font-family: Tahoma, system-ui, sans-serif;
+      line-height: 1.85;
+      padding: 16px;
+      margin: 0;
+    }
+    .header {
+      background: linear-gradient(135deg, #2e1065, #581c87);
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .header h1 {
+      font-size: 1rem;
+      margin: 0 0 4px 0;
+      color: #fff;
+    }
+    .header p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: #e9d5ff;
+    }
+    .search {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(192, 132, 252, 0.4);
+      background: #16102b;
+      color: #fff;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      box-sizing: border-box;
+    }
+    .sim-box {
+      background: #16102b;
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+    .sim-title {
+      font-size: 0.88rem;
+      font-weight: bold;
+      color: #c084fc;
+      margin-bottom: 8px;
+    }
+    .sim-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .sim-btn {
+      background: #20173d;
+      color: #e9d5ff;
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .sim-btn.active {
+      background: #7c3aed;
+      color: #fff;
+      border-color: #c084fc;
+    }
+    .sim-desc {
+      font-size: 0.8rem;
+      color: #d1d5db;
+      margin-top: 8px;
+      background: #0f0a22;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+    .section-title {
+      background: #20173d;
+      color: #c084fc;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 0.92rem;
+      margin: 16px 0 10px 0;
+      border-right: 4px solid #8b5cf6;
+    }
+    .item {
+      background: #16102b;
+      border: 1px solid rgba(139, 92, 246, 0.22);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 0.84rem;
+    }
+    .code {
+      color: #a78bfa;
+      font-weight: bold;
+      margin-left: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.78rem;
+    }
+    th, td {
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      padding: 6px 8px;
+      text-align: center;
+    }
+    th {
+      background: #20173d;
+      color: #e9d5ff;
+    }
+    .hide {
+      display: none;
+    }
+    @keyframes pulseDet {
+      0%, 100% { r: 4; opacity: 1; }
+      50% { r: 7; opacity: 0.4; }
+    }
+    .detonator { animation: pulseDet 1.2s infinite; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>بخش ۵: فصل هفتم (عملیات بلاک و سوانح)، هشتم (ATC)، نهم (کالای خطرناک) و دهم (جداول)</h1>
+    <p>مقررات عمومی سیر و حرکت راه‌آهن ج.ا.ا — ویرایش شهریور ۱۴۰۴ (@seir_harekat)</p>
+  </div>
+
+  <input type="text" id="q" class="search" placeholder="جستجو در مسدودی بلاک، امداد، فرار، گسیختگی، ATC، کالای خطرناک و جداول..." onkeyup="doSearch()" />
+
+  <!-- شبیه‌ساز متحرک مسدودی خط در بلاک -->
+  <div class="sim-box">
+    <div class="sim-title">شبیه‌ساز مسدودی خط در بلاک با ترقه و فشفشه (فواصل ۲۰۰ و ۱۰۰۰ متر)</div>
+    <svg viewBox="0 0 360 115" width="100%" height="115" style="background:#090616;border-radius:10px;">
+      <!-- خط ریل -->
+      <line x1="10" y1="68" x2="350" y2="68" stroke="#94a3b8" stroke-width="3"/>
+      <!-- محل انسداد وسط -->
+      <rect x="165" y="42" width="30" height="22" rx="4" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
+      <text x="180" y="56" fill="#fff" font-size="8" font-weight="bold" text-anchor="middle">انسداد</text>
+
+      <!-- فاصله ۲۰۰ متری طرفین -->
+      <line x1="115" y1="48" x2="115" y2="68" stroke="#f59e0b" stroke-width="2"/>
+      <rect x="106" y="34" width="18" height="14" rx="2" fill="#ef4444"/>
+      <text x="115" y="84" fill="#fde047" font-size="8" text-anchor="middle">۲۰۰ متر</text>
+
+      <line x1="245" y1="48" x2="245" y2="68" stroke="#f59e0b" stroke-width="2"/>
+      <rect x="236" y="34" width="18" height="14" rx="2" fill="#ef4444"/>
+      <text x="245" y="84" fill="#fde047" font-size="8" text-anchor="middle">۲۰۰ متر</text>
+
+      <!-- ۳ ترقه در ۱۰۰۰ متری طرفین -->
+      <circle class="detonator" cx="35" cy="66" r="4" fill="#facc15"/>
+      <circle class="detonator" cx="47" cy="66" r="4" fill="#facc15"/>
+      <circle class="detonator" cx="59" cy="66" r="4" fill="#facc15"/>
+      <text x="47" y="84" fill="#fca5a5" font-size="8" text-anchor="middle">۱۰۰۰ متر (۳ ترقه)</text>
+
+      <circle class="detonator" cx="301" cy="66" r="4" fill="#facc15"/>
+      <circle class="detonator" cx="313" cy="66" r="4" fill="#facc15"/>
+      <circle class="detonator" cx="325" cy="66" r="4" fill="#facc15"/>
+      <text x="313" y="84" fill="#fca5a5" font-size="8" text-anchor="middle">۱۰۰۰ متر (۳ ترقه)</text>
+      <text x="180" y="105" fill="#c4b5fd" font-size="8" text-anchor="middle">فاصله بین ۳ ترقه: ۲۰ متر | در شیب‌های تند بیش از ۱۵ در هزار: ۱۲۰۰ متر</text>
+    </svg>
+  </div>
+
+  <!-- شبیه‌ساز متحرک کدهای ATC -->
+  <div class="sim-box">
+    <div class="sim-title">شبیه‌ساز پله‌ای کدهای سرعت ATC (کنترل خودکار قطار)</div>
+    <div class="sim-btns">
+      <button class="sim-btn active" onclick="setATC('12', this)">کد ۱۲ (آزاد کامل)</button>
+      <button class="sim-btn" onclick="setATC('9', this)">کد ۹ (احتیاط بالا)</button>
+      <button class="sim-btn" onclick="setATC('6', this)">کد ۶ (کاهش سرعت)</button>
+      <button class="sim-btn" onclick="setATC('3', this)">کد ۳ (آماده توقف)</button>
+      <button class="sim-btn" onclick="setATC('0', this)">کد ۰ / بدون کد (ایست)</button>
+    </div>
+    <svg viewBox="0 0 360 85" width="100%" height="85" style="background:#090616;border-radius:10px;">
+      <rect x="20" y="25" width="320" height="14" rx="7" fill="#1e1b38"/>
+      <rect id="atc-bar" x="20" y="25" width="320" height="14" rx="7" fill="#10b981"/>
+      <text id="atc-num" x="180" y="64" fill="#10b981" font-size="14" font-weight="bold" text-anchor="middle">کد ۱۲ — حداکثر سرعت مجاز محور</text>
+    </svg>
+    <div id="atc-desc" class="sim-desc">
+      <b>کد ۱۲:</b> حداقل ۴ بلاک میانی پیش رو آزاد است؛ سیر با حداکثر سرعت مجاز خط و برنامه مجاز می‌باشد.
+    </div>
+  </div>
+
+  <div id="content">
+    <div class="section-title">فصل هفتم - ۶۵- عملیات مسدودی بلاک (کارهای عمرانی و تعمیراتی)</div>
+    <div class="item"><span class="code">۶۵-۱</span>انجام هرگونه عملیات روی خط در بلاک که مستلزم قطع ریل، تعویض تراورس، زیرکوبی مکانیزه یا کاهش استحکام خط باشد، بدون درخواست قبلی و صدور <b>تلفنگرام مسدودی بلاک</b> از سوی کنترل ترافیک منطقه ممنوع است.</div>
+    <div class="item"><span class="code">۶۵-۲</span>مسئول عملیات در بلاک موظف است بلافاصله پس از دریافت شماره مسدودی و پیش از شروع کار، طرفین محل عملیات را در فاصله <b>۲۰۰ متری</b> با تابلوی ایست و در فاصله <b>۱۰۰۰ متری</b> (۱۲۰۰ متری در شیب‌های بیش از ۱۵ در هزار) با <b>۳ عدد ترقه</b> به فاصله ۲۰ متر از هم مسدود و مامور پرچم‌دار مستقر نماید.</div>
+    <div class="item"><span class="code">۶۵-۳</span>بازگشایی بلاک پس از اتمام عملیات فقط با مخابره تلفنگرام رسمی <b>رفع مسدودی</b> توسط سرپرست کارگاه خط به ایستگاه‌های طرفین / مرکز CTC و کنترل ترافیک منطقه انجام می‌شود.</div>
+
+    <div class="section-title">فصل هفتم - ۶۶- توقف اضطراری قطار در بلاک و اعزام لکوموتیو امداد</div>
+    <div class="item"><span class="code">۶۶-۱</span>هرگاه قطاری در داخل بلاک به علت خرابی لکوموتیو، نقص فنی واگن یا حوادث مجبور به توقف شود و قادر به ادامه سیر نباشد، رئیس قطار و لکوموتیوران موظفند بلافاصله قطار را با ترمز هوایی، ترمزهای دستی و <b>کفش خط</b> در جهت شیب مهار نمایند.</div>
+    <div class="item"><span class="code">۶۶-۲</span>رئیس قطار موظف است بلافاصله محل دقیق توقف (کیلومتر و متر)، علت توقف و سمت درخواست کمک (ایستگاه عقب یا جلو) را تلفنگرامی به ایستگاه‌های طرفین / مرکز CTC و کنترل ترافیک اطلاع دهد.</div>
+    <div class="item"><span class="code">۶۶-۳</span>پس از تقاضای لکوموتیو امداد، قطار در راه مانده به هیچ عنوان مجاز به حرکت به جلو یا عقب نیست (حتی اگر عیب آن برطرف شود) مگر با مخابره تلفنگرام لغو امداد و کسب مجوز جدید از کنترل ترافیک.</div>
+    <div class="item"><span class="code">۶۶-۴</span><b>حفاظت از قطار در راه مانده:</b> مامور موظف قطار باید در فاصله <b>۱۰۰۰ متری</b> از سمتی که لکوموتیو امداد اعزام می‌شود ۳ عدد ترقه روی ریل نصب کرده و با پرچم قرمز (در روز) یا فشفشه قرمز (در شب) لکوموتیو امداد را هدایت و در فاصله ایمن متوقف نماید.</div>
+    <div class="item"><span class="code">۶۶-۵</span>لکوموتیو امداد با دریافت <b>جواز ویژه امداد / حکم احتیاط</b> و با حداکثر سرعت <b>۳۰ کیلومتر بر ساعت</b> (و در یک کیلومتری محل توقف قطار با سرعت حداکثر ۱۵ کیلومتر بر ساعت و آمادگی توقف کامل) به محل اعزام می‌شود.</div>
+
+    <div class="section-title">فصل هفتم - ۶۷- گسیختگی قطار در بلاک</div>
+    <div class="item"><span class="code">۶۷-۱</span>در صورت جدا شدن (گسیختگی) بخشی از قطار در حین سیر، لکوموتیوران باید مراقب باشد که بخش جلویی قطار با بخش عقب برخورد نکند؛ لذا بلافاصله ترمز شدید اعمال ننموده و تا اطمینان از توقف کامل قسمت عقب، سرعت قسمت جلو را به آرامی کنترل و متوقف می‌کند.</div>
+    <div class="item"><span class="code">۶۷-۲</span>رئیس قطار یا مامور فنی بلافاصله قسمت گسیخته عقب را با ترمز دستی و کفش خط کاملاً مهار کرده، وضعیت تامپون‌ها و قلاب‌ها را بررسی و در صورت سالم بودن و امکان اتصال، با رعایت قوانین مانور در بلاک دو قسمت را متصل و آزمایش ترمز تکمیلی انجام می‌دهند.</div>
+    <div class="item"><span class="code">۶۷-۳</span>اگر اتصال مجدد مقدور نباشد، قسمت جلو با دریافت مجوز و حفظ علامت انتهایی موقت به ایستگاه پیش رو اعزام و برای انتقال قسمت باقی‌مانده در بلاک طبق مقررات لکوموتیو امداد اقدام می‌شود.</div>
+
+    <div class="section-title">فصل هفتم - ۶۸- فرار وسیله نقلیه ریلی</div>
+    <div class="item"><span class="code">۶۸-۱</span>به محض مشاهده فرار واگن یا لکوموتیو از ایستگاه به سمت بلاک، مسئول وقت ایستگاه موظف است بلافاصله ایستگاه مقابل، کنترل ترافیک منطقه، راهداران گذرگاه‌ها و کارگاه‌های خط در مسیر را از طریق تلفن، بی‌سیم و نواختن زنگ خطر مطلع نماید.</div>
+    <div class="item"><span class="code">۶۸-۲</span>ایستگاه مقابل در صورت وجود قطار در بلاک، بلافاصله فرمان توقف اضطراری را صادر و در صورت امکان، وسیله در حال فرار را به <b>خط فرار</b> یا خطی که کمترین خسارت جانی و مالی را در پی دارد هدایت می‌نماید.</div>
+
+    <div class="section-title">فصل هفتم - ۶۹- سیر قطار برف‌روب، ماسه‌روب و ماشین‌آلات مکانیزه خط</div>
+    <div class="item"><span class="code">۶۹-۱</span>قطار برف‌روب همیشه به صورت کششی یا فشاری با حضور سرپرست عملیات خط در کابین برف‌روب و با حداکثر سرعت <b>۳۰ کیلومتر بر ساعت</b> (و در روی سوزن‌ها ۱۵ کیلومتر بر ساعت) اعزام می‌شود.</div>
+    <div class="item"><span class="code">۶۹-۲</span>اعزام همزمان چند دستگاه ماشین‌آلات مکانیزه خط (مانند مجموعه MDZ) در یک بلاک به صورت <b>کاروان</b> با فاصله حداقل ۱۰۰ متر از یکدیگر و مسئولیت مشترک سرپرست کاروان مکانیزه مجاز است.</div>
+
+    <div class="section-title">فصل هشتم - ۷۰- سیستم کنترل خودکار قطار (ATC) و بلاک میانی</div>
+    <div class="item"><span class="code">۷۰-۱</span>در محورهای مجهز به سیستم بلاک میانی و ATC، بلاک بین دو ایستگاه به قطعات کوچک‌تر تقسیم شده و در ابتدای هر بلاک میانی <b>چراغ بلاک میانی</b> نصب می‌گردد که به صورت خودکار بر اساس اشغال یا آزادی بلاک‌های میانی پیش رو تغییر نما می‌دهد.</div>
+    <div class="item"><span class="code">۷۰-۲</span><b>کدهای سرعت کابین در سیستم ATC:</b> اطلاعات آزادی مسیر از طریق مدار ریل به کابین لکوموتیو ارسال می‌شود:
+      <br>• <b>کد ۱۲:</b> ۴ بلاک میانی یا بیشتر آزاد است (سرعت مجاز کامل محور).
+      <br>• <b>کد ۹:</b> ۳ بلاک میانی آزاد است (تقلیل سرعت به حد مجاز کد ۹).
+      <br>• <b>کد ۶:</b> ۲ بلاک میانی آزاد است (تقلیل سرعت به حد مجاز کد ۶).
+      <br>• <b>کد ۳:</b> تنها ۱ بلاک میانی آزاد است (سرعت محدود حداکثر ۳۰ تا ۴۰ کیلومتر بر ساعت و آمادگی توقف).
+      <br>• <b>کد ۰ / قطع کد:</b> چراغ بعدی قرمز یا مسیر اشغال است (ایست مطلق).</div>
+    <div class="item"><span class="code">۷۰-۳</span>در صورت تخطی راهبر از سرعت مجاز کد نمایش‌داده‌شده در کابین، سیستم ATC ابتدا هشدار صوتی داده و در صورت عدم کاهش سرعت توسط راهبر ظرف چند ثانیه، به صورت خودکار <b>ترمز اضطراری</b> اعمال می‌نماید.</div>
+    <div class="item"><span class="code">۷۰-۴</span>در صورت خرابی تجهیزات ATC لکوموتیو در طول مسیر، راهبر موظف است با اطلاع کنترل ترافیک و مرکز CTC با سرعت محدود (حداکثر ۴۰ کیلومتر بر ساعت در روز و ۲۵ کیلومتر بر ساعت در شب) و بر اساس نمای چراغ‌های کنار خط تا اولین ایستگاه تشکیلاتی حرکت نماید.</div>
+
+    <div class="section-title">فصل نهم - ۷۱- مقررات حمل کالاهای خطرناک (RID)</div>
+    <div class="item"><span class="code">۷۱-۱</span>کالاهای خطرناک در ۹ طبقه بین‌المللی (مواد منفجره، گازها، مایعات قابل اشتعال، جامدات قابل اشتعال، مواد اکسیدکننده، مواد سمی، مواد پرتوزا، مواد خورنده و سایر مواد خطرناک) دسته‌بندی می‌شوند و واگن‌های حامل آن‌ها باید دارای برچسب خطر استاندارد در طرفین باشند.</div>
+    <div class="item"><span class="code">۷۱-۲</span><b>فاصله‌گذاری واگن‌های حامل کالای خطرناک در سازمان قطار:</b> واگن‌های حامل مواد منفجره و سریع‌الاشتعال باید با واگن‌های محافظ (حداقل ۱ تا ۳ واگن حامل کالای غیرخطرناک یا خالی بسته به نوع محموله) از لکوموتیو، سالن مسافری و سایر واگن‌های خطرناک ناسازگار فاصله‌گذاری شوند.</div>
+    <div class="item"><span class="code">۷۱-۳</span>اتصال واگن‌های حامل مواد منفجره و پرتوزا به قطارهای مسافری اکیداً ممنوع است.</div>
+    <div class="item"><span class="code">۷۱-۴</span>در ایستگاه‌ها، واگن‌های حامل کالای خطرناک باید در خطوط دور از ساختمان ایستگاه، سکوهای مسافری و خطوط اصلی متوقف شده و تحت مراقبت ویژه قرار گیرند.</div>
+
+    <div class="section-title">فصل دهم - ۷۲- جداول مرجع سرعت، فاصله ترمز، مهار و فهرست پیوست‌ها</div>
+    <div class="item">
+      <b>جدول ۱: خلاصه حداکثر سرعت‌های عملیاتی در شرایط ویژه</b>
+      <table>
+        <tr><th>نوع عملیات / شرایط</th><th>حداکثر سرعت مجاز (km/h)</th></tr>
+        <tr><td>مانور عادی (کشش واگن یا لکوموتیو منفرد)</td><td>۱۵</td></tr>
+        <tr><td>مانور به صورت هل دادن (دفع) یا کالای خطرناک و مسافری</td><td>۱۰</td></tr>
+        <tr><td>لحظه اتصال به واگن یا لکوموتیو متوقف</td><td>۳</td></tr>
+        <tr><td>عبور از روی سوزن‌ها در حالت انحراف به خط فرعی</td><td>۳۰</td></tr>
+        <tr><td>ورود به خطوط غیرعلائمی با نمای قرمز چشمک‌زن</td><td>۱۵</td></tr>
+        <tr><td>عبور از چراغ قرمز علائمی با جواز رسمی / حکم احتیاط</td><td>۱۵</td></tr>
+        <tr><td>سیر قطار دارای لکوموتیو دالگاژ در انتها</td><td>۴۰</td></tr>
+        <tr><td>اعزام لکوموتیو امداد در بلاک (تا یک کیلومتری قطار متوقف)</td><td>۳۰ (و در ۱ کیلومتری آخر ۱۵)</td></tr>
+        <tr><td>سیر قطار در زمان قطع کامل ارتباطات بین دو ایستگاه</td><td>۳۰ (نقاط کم‌دید ۱۵)</td></tr>
+        <tr><td>سیر درزین در روز / شب</td><td>۴۰ در روز / ۲۵ در شب</td></tr>
+      </table>
+    </div>
+
+    <div class="item">
+      <b>جدول ۲: حداقل تعداد کفش خط و ترمز دستی برای مهار واگن‌های متوقف در ایستگاه</b>
+      <table>
+        <tr><th>شیب خط ایستگاه (در هزار)</th><th>تا ۱۰ واگن</th><th>۱۱ تا ۲۵ واگن</th><th>بیش از ۲۵ واگن</th></tr>
+        <tr><td>مسطح تا ۲.۵ در هزار</td><td>۱ کفش خط + ۱ ترمز دستی</td><td>۲ کفش خط + ۲ ترمز دستی</td><td>۳ کفش خط + ۳ ترمز دستی</td></tr>
+        <tr><td>۲.۶ تا ۶ در هزار</td><td>۲ کفش خط + ۲ ترمز دستی</td><td>۳ کفش خط + ۳ ترمز دستی</td><td>۴ کفش خط + ۴ ترمز دستی</td></tr>
+        <tr><td>بیش از ۶ در هزار</td><td>۳ کفش خط + ۳ ترمز دستی</td><td>۴ کفش خط + ۴ ترمز دستی</td><td>۵ کفش خط + ۵ ترمز دستی</td></tr>
+      </table>
+    </div>
+
+    <div class="item">
+      <b>فهرست پیوست‌های رسمی مقررات عمومی سیر و حرکت (پیوست ۱ تا ۲۳)</b><br/>
+      • پیوست ۱: نقشه گاباری بارگیری وسایل نقلیه ریلی راه‌آهن ج.ا.ا<br/>
+      • پیوست ۲: نمودار فضای آزاد گاباری و فضای سازه ابنیه فنی<br/>
+      • پیوست ۳: فرم استاندارد ورقه سیر قطار<br/>
+      • پیوست ۴: فرم دفتر ثبت تلفنگرام‌های صادره و وارده<br/>
+      • پیوست ۵: فرم دفتر آزمایش ترمز در ایستگاه‌های فاقد پست بازدید<br/>
+      • پیوست ۶: فرم جواز آزمایش ترمز (گواهینامه تایید سلامت قطار)<br/>
+      • پیوست ۷ تا ۱۰: برگه‌های تعمیراتی آبی، زرد، قرمز و سفید (خاتمه تعمیرات)<br/>
+      • پیوست ۱۱: فرم کارنامه لکوموتیو / خودکشش<br/>
+      • پیوست ۱۲ و ۱۳: فرم جواز راه آزاد زوج (آبی) و فرد (سفید)<br/>
+      • پیوست ۱۴: فرم حکم احتیاط (برگ زرد)<br/>
+      • پیوست ۱۵: فرم دفتر تحویل و تحول کشیک ایستگاه<br/>
+      • پیوست ۱۶: چک‌لیست بازدید و تحویل‌گیری لکوموتیو از دپو<br/>
+      • پیوست ۱۷: فرم دفتر سوزنبانی ایستگاه<br/>
+      • پیوست ۱۸: فرم ثبت ورود و خروج قطارها توسط مامور حفاظت فیزیکی<br/>
+      • پیوست ۱۹: فرم دفتر گزارش روزانه پست بازدید<br/>
+      • پیوست ۲۰: دستورالعمل بازدید و نظافت سوزن‌های الکتریکی<br/>
+      • پیوست ۲۱: کارت تعرفه راهبان طول خط<br/>
+      • پیوست ۲۲: دفتر ثبت ورود و خروج به اتاق اینترلاکینگ<br/>
+      • پیوست ۲۳: جدول فاصله‌گذاری واگن‌های حامل کالای خطرناک
+    </div>
+  </div>
+
+  <script>
+    function setATC(code, btn) {
+      document.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const bar = document.getElementById('atc-bar');
+      const num = document.getElementById('atc-num');
+      const desc = document.getElementById('atc-desc');
+
+      if (code === '12') {
+        bar.setAttribute('width', '320');
+        bar.setAttribute('fill', '#10b981');
+        num.setAttribute('fill', '#10b981');
+        num.textContent = 'کد ۱۲ — حداکثر سرعت مجاز محور';
+        desc.innerHTML = '<b>کد ۱۲:</b> حداقل ۴ بلاک میانی پیش رو آزاد است؛ سیر با حداکثر سرعت مجاز خط و برنامه مجاز می‌باشد.';
+      } else if (code === '9') {
+        bar.setAttribute('width', '240');
+        bar.setAttribute('fill', '#34d399');
+        num.setAttribute('fill', '#34d399');
+        num.textContent = 'کد ۹ — سرعت احتیاط بالا';
+        desc.innerHTML = '<b>کد ۹:</b> ۳ بلاک میانی پیش رو آزاد است؛ راهبر موظف به رعایت سقف سرعت کد ۹ می‌باشد.';
+      } else if (code === '6') {
+        bar.setAttribute('width', '160');
+        bar.setAttribute('fill', '#f59e0b');
+        num.setAttribute('fill', '#f59e0b');
+        num.textContent = 'کد ۶ — کاهش سرعت';
+        desc.innerHTML = '<b>کد ۶:</b> ۲ بلاک میانی پیش رو آزاد است؛ کاهش سرعت و آمادگی برای دریافت کد ۳ الزامی است.';
+      } else if (code === '3') {
+        bar.setAttribute('width', '80');
+        bar.setAttribute('fill', '#fb923c');
+        num.setAttribute('fill', '#fb923c');
+        num.textContent = 'کد ۳ — سرعت محدود (آماده توقف)';
+        desc.innerHTML = '<b>کد ۳:</b> تنها ۱ بلاک میانی پیش رو آزاد است؛ سرعت محدود و آمادگی کامل برای توقف پشت چراغ بعدی.';
+      } else {
+        bar.setAttribute('width', '25');
+        bar.setAttribute('fill', '#ef4444');
+        num.setAttribute('fill', '#ef4444');
+        num.textContent = 'کد ۰ / قطع کد — ایست مطلق';
+        desc.innerHTML = '<b>کد ۰:</b> بلاک بعدی اشغال یا چراغ قرمز است؛ توقف کامل قطار الزامی است.';
+      }
+    }
+
+    function doSearch() {
+      const val = document.getElementById('q').value.trim().toLowerCase();
+      document.querySelectorAll('#content .item').forEach(el => {
+        if (!val || el.innerText.toLowerCase().includes(val)) {
+          el.classList.remove('hide');
+        } else {
+          el.classList.add('hide');
+        }
+      });
+    }
+  </script>
+</body>
+</html>
