@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>مقررات عمومی سیر و حرکت راه‌آهن ج.ا.ا</title>
+  <script src="https://tapi.bale.ai/miniapp.js"></script>
   <style>
     :root {
       --bg: #0b0719;
@@ -60,6 +61,7 @@
       font-weight: bold;
       direction: ltr;
       display: inline-block;
+      cursor: pointer;
     }
     .pdf-btn {
       background: rgba(167, 139, 250, 0.2);
@@ -200,7 +202,7 @@
         <h1>مقررات عمومی سیر و حرکت</h1>
         <div class="header-sub">
           راه‌آهن جمهوری اسلامی ایران •
-          <a href="https://ble.ir/seir_harekat" target="_top" class="channel-link">@seir_harekat</a>
+          <a href="bale://ble.ir/seir_harekat" onclick="goChannel(event)" class="channel-link">@seir_harekat</a>
         </div>
       </div>
       <a href="moghararat.pdf" target="_blank" class="pdf-btn">📄 نسخه PDF</a>
@@ -242,18 +244,32 @@
     ];
     let cache = null;
 
+    function goChannel(e) {
+      if (e) e.preventDefault();
+      const url = 'https://ble.ir/seir_harekat';
+      if (window.Bale && window.Bale.WebApp && typeof window.Bale.WebApp.openBaleLink === 'function') {
+        window.Bale.WebApp.openBaleLink(url);
+      } else {
+        window.top.location.href = 'bale://ble.ir/seir_harekat';
+      }
+    }
+
     function patchFrame() {
       try {
         const frame = document.getElementById('viewer');
         const doc = frame.contentDocument || frame.contentWindow.document;
 
-        // اصلاح هدر داخلی هر بخش و فعال کردن لینک کانال
         const sub = doc.querySelector('.header p');
         if (sub) {
-          sub.innerHTML = 'مقررات عمومی سیر و حرکت راه‌آهن ج.ا.ا • <a href="https://ble.ir/seir_harekat" target="_top" style="color:#fde047;font-weight:bold;text-decoration:none;direction:ltr;display:inline-block;">@seir_harekat</a>';
+          sub.innerHTML = 'مقررات عمومی سیر و حرکت راه‌آهن ج.ا.ا • <a href="bale://ble.ir/seir_harekat" id="inner-ch" style="color:#fde047;font-weight:bold;text-decoration:none;direction:ltr;display:inline-block;">@seir_harekat</a>';
+          const ch = doc.getElementById('inner-ch');
+          if (ch) {
+            ch.addEventListener('click', function(ev) {
+              goChannel(ev);
+            });
+          }
         }
 
-        // رنگ‌آمیزی زیبا (طلایی-کهربایی) برای تمام عنوان‌های بولد داخل کارت‌ها و جدول‌ها
         if (!doc.getElementById('custom-title-colors')) {
           const style = doc.createElement('style');
           style.id = 'custom-title-colors';
