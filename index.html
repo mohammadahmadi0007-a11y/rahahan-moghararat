@@ -50,9 +50,16 @@
       color: #fff;
     }
     .header-sub {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       color: #ddd6fe;
-      margin-top: 2px;
+      margin-top: 3px;
+    }
+    .channel-link {
+      color: #fde047;
+      text-decoration: none;
+      font-weight: bold;
+      direction: ltr;
+      display: inline-block;
     }
     .pdf-btn {
       background: rgba(167, 139, 250, 0.2);
@@ -166,6 +173,9 @@
       font-size: 0.82rem;
       line-height: 1.8;
     }
+    .res-card b {
+      color: #fbbf24;
+    }
     .res-tag {
       display: inline-block;
       background: rgba(124, 58, 237, 0.28);
@@ -188,7 +198,10 @@
     <div class="header-top">
       <div>
         <h1>مقررات عمومی سیر و حرکت</h1>
-        <div class="header-sub">راه‌آهن جمهوری اسلامی ایران • @seir_harekat</div>
+        <div class="header-sub">
+          راه‌آهن جمهوری اسلامی ایران •
+          <a href="https://ble.ir/seir_harekat" target="_top" class="channel-link">@seir_harekat</a>
+        </div>
       </div>
       <a href="moghararat.pdf" target="_blank" class="pdf-btn">📄 نسخه PDF</a>
     </div>
@@ -208,7 +221,7 @@
   </div>
 
   <div class="main-area">
-    <iframe id="viewer" src="part1.html"></iframe>
+    <iframe id="viewer" src="part1.html" onload="patchFrame()"></iframe>
 
     <div id="search-overlay">
       <div class="search-header">
@@ -228,6 +241,35 @@
       { file: 'part5.html', label: 'بخش ۵ (بلاک، ATC و جداول)' }
     ];
     let cache = null;
+
+    function patchFrame() {
+      try {
+        const frame = document.getElementById('viewer');
+        const doc = frame.contentDocument || frame.contentWindow.document;
+
+        // اصلاح هدر داخلی هر بخش و فعال کردن لینک کانال
+        const sub = doc.querySelector('.header p');
+        if (sub) {
+          sub.innerHTML = 'مقررات عمومی سیر و حرکت راه‌آهن ج.ا.ا • <a href="https://ble.ir/seir_harekat" target="_top" style="color:#fde047;font-weight:bold;text-decoration:none;direction:ltr;display:inline-block;">@seir_harekat</a>';
+        }
+
+        // رنگ‌آمیزی زیبا (طلایی-کهربایی) برای تمام عنوان‌های بولد داخل کارت‌ها و جدول‌ها
+        if (!doc.getElementById('custom-title-colors')) {
+          const style = doc.createElement('style');
+          style.id = 'custom-title-colors';
+          style.textContent = `
+            .item b {
+              color: #fbbf24 !important;
+              font-weight: bold;
+            }
+            .item .code {
+              color: #38bdf8 !important;
+            }
+          `;
+          doc.head.appendChild(style);
+        }
+      } catch (e) {}
+    }
 
     function openPart(file, btn) {
       closeSearch();
